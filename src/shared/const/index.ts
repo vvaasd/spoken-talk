@@ -3,4 +3,7 @@ export {
   REFRESH_TOKEN_MAX_AGE,
   REFRESH_TOKEN_EXPIRY_DAYS,
 } from './auth';
-export { isProduction } from './isProduction';
+
+export { isProduction } from './is-production';
+
+export { ROUTER_PATHS } from './router';

@@ -1,4 +1,5 @@
 import { SignJWT, jwtVerify, type JWTPayload } from 'jose';
+import { NextRequest } from 'next/server';
 
 const secretKey = process.env.JWT_SECRET;
 const encodedKey = new TextEncoder().encode(secretKey);
@@ -25,4 +26,16 @@ export async function verifyToken(token: string) {
     console.error('Failed to verify token:', error);
     return null;
   }
+}
+
+export function getTokenFromRequest(request: NextRequest): string | null {
+  const tokenFromCookie = request.cookies.get('token')?.value;
+  if (tokenFromCookie) return tokenFromCookie;
+
+  const authHeader = request.headers.get('authorization');
+  if (authHeader?.startsWith('Bearer ')) {
+    return authHeader.split(' ')[1];
+  }
+
+  return null;
 }
