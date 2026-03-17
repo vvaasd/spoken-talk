@@ -1,0 +1,3 @@
+export const ACCESS_TOKEN_MAX_AGE = 15 * 60; // 15 minutes
+export const REFRESH_TOKEN_EXPIRY_DAYS = 30;
+export const REFRESH_TOKEN_MAX_AGE = REFRESH_TOKEN_EXPIRY_DAYS * 24 * 60 * 60;
