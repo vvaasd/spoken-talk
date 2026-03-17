@@ -1,11 +1,14 @@
-import { prisma } from '@/shared/lib/db';
+'use client';
 
-export default async function Home() {
-  const users = await prisma.user.findMany({
-    orderBy: { createdAt: 'desc' },
-  });
+import Link from 'next/link';
 
-  console.log(users);
-
-  return <div>{process.env.NEXT_PUBLIC_SERVER_URL}</div>;
+export default function Home() {
+  return (
+    <div>
+      SpokenTalk{process.env.NEXT_PUBLIC_SERVER_URL}
+      <Link href={'/login'}>login</Link>
+      <Link href={'/register'}>register</Link>
+      <Link href={'/profile'}>profile</Link>
+    </div>
+  );
 }

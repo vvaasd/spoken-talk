@@ -1,4 +1,4 @@
-export { signToken, verifyToken } from './jwt';
+export { signToken, verifyToken, getTokenFromRequest } from './jwt';
 export {
   generateRefreshToken,
   verifyRefreshToken,
@@ -10,3 +10,4 @@ export {
   setAccessTokenCookie,
   clearAuthCookies,
 } from './cookies';
+export { refreshAuthSession } from './refresh-session';

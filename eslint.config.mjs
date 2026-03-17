@@ -52,6 +52,16 @@ const eslintConfig = defineConfig([
     },
   },
 
+  // off fsd rules for next.js app folder
+  {
+    files: ['app/**/*'],
+    rules: {
+      '@conarti/feature-sliced/layers-slices': 'off',
+      '@conarti/feature-sliced/absolute-relative': 'off',
+      '@conarti/feature-sliced/public-api': 'off',
+    },
+  },
+
   globalIgnores([
     'node_modules/**',
     'plop-templates/**',
