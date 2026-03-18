@@ -5,7 +5,7 @@ import { isProduction } from '../../const';
 
 const globalForPrisma = globalThis as unknown as { prisma: PrismaClient };
 
-const connectionString = `${process.env.DB_URL}`;
+const connectionString = `${process.env.DATABASE_URL}`;
 const pool = new Pool({ connectionString });
 const adapter = new PrismaPg(pool);
 
