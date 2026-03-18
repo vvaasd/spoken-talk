@@ -1,43 +1,50 @@
+# По умолчанию используем базовый .env
+ENV_FILE := .env
+
+# Если существует файл .env.production (мы на проде), меняем таргет и экспортируем
 ifneq (,$(wildcard ./.env.production))
-    include .env.production
-    export
+	ENV_FILE := .env.production
+	include .env.production
+	export
+else
+	include .env
+	export
 endif
 
 IMAGE_NAME := $(REGISTRY)/$(COMPOSE_PROJECT_NAME)
 
 .PHONY: build build-no-cache push release up down stop logs restart clean
 
+COMPOSE_CMD := docker compose --env-file $(ENV_FILE)
+
 # --- Сборка и Пуш ---
 build:
-	docker compose build
+	$(COMPOSE_CMD) build
 
 build-no-cache:
-	docker compose build --no-cache
+	$(COMPOSE_CMD) build --no-cache
 
 push:
-	docker compose push
+	$(COMPOSE_CMD) push
 
 release: build push
 
 # --- Управление через Docker Compose ---
 up:
-	docker compose up -d
+	$(COMPOSE_CMD) up -d
 
-# Остановить и удалить контейнеры, сети
+build-up: build up
+
 down:
-	docker compose down
+	$(COMPOSE_CMD) down
 
-# Просто остановить (без удаления контейнера)
 stop:
-	docker compose stop
+	$(COMPOSE_CMD) stop
 
-# Логи
 logs:
-	docker compose logs -f
+	$(COMPOSE_CMD) logs -f
 
-# Перезапуск (остановка, удаление, поднятие заново)
 restart: down up
 
-# Полная очистка: останавливаем compose и удаляем собранный образ
 clean: down
 	docker rmi $(IMAGE_NAME):$(TAG) || true
