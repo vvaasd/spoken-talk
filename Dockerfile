@@ -12,13 +12,13 @@ RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
 
 RUN npx prisma generate
 
-ARG NEXT_PUBLIC_SERVER_URL
+ARG NEXT_PUBLIC_DOMAIN_NAME
 
-ENV NEXT_PUBLIC_SERVER_URL=$NEXT_PUBLIC_SERVER_URL
+ENV NEXT_PUBLIC_DOMAIN_NAME=$NEXT_PUBLIC_DOMAIN_NAME
 
 RUN pnpm run build
 
-# Stage 1: Node production server
+# Stage 2: Node production server
 FROM node:20-slim AS runner
 WORKDIR /app
 

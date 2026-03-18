@@ -1,12 +1,14 @@
 import { NextResponse, type NextRequest } from 'next/server';
-import { ROUTER_PATHS } from '@/shared/const';
+import { PRIVATE_ROUTER_PATHS, ROUTER_PATHS } from '@/shared/const';
 import {
   getTokenFromRequest,
   verifyToken,
   refreshAuthSession,
 } from '@/shared/lib/auth';
 
-const protectedPaths = [ROUTER_PATHS.HOME + ROUTER_PATHS.PROFILE];
+const protectedPaths = PRIVATE_ROUTER_PATHS.map(
+  (path) => ROUTER_PATHS.HOME + path
+);
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -14,7 +16,7 @@ export async function proxy(request: NextRequest) {
   const isProtectedPath = protectedPaths.some((path) =>
     pathname.startsWith(path)
   );
-  console.log(pathname);
+
   if (!isProtectedPath) {
     return NextResponse.next();
   }

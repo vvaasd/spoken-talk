@@ -1,2 +1,2 @@
 export { apiClient } from './api-client';
-export { API_PREFIX, API_VERSION, BASE_API_URL, API_PATHS } from './const';
+export { API_ENDPOINTS, API_ROOT_PATH, API_URL } from './const';

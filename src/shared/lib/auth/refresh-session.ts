@@ -1,5 +1,5 @@
 import { type NextRequest } from 'next/server';
-import { API_PREFIX, API_VERSION, API_PATHS } from '../../api/const';
+import { API_ROOT_PATH, API_ENDPOINTS } from '../../api/const';
 import { joinPaths } from '../utils';
 import { verifyToken } from './jwt';
 
@@ -9,7 +9,7 @@ export async function refreshAuthSession(request: NextRequest) {
 
   try {
     const refreshUrl = new URL(
-      joinPaths(API_PREFIX, API_VERSION, API_PATHS.AUTH.REFRESH),
+      joinPaths(API_ROOT_PATH, API_ENDPOINTS.AUTH.REFRESH),
       request.url
     ).toString();
 

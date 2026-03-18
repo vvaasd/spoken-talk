@@ -1,9 +1,11 @@
-export type ApiSuccess<T> = {
+export type HTTPMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+
+type ApiSuccess<T> = {
   data: T;
   message?: string;
 };
 
-export type ApiError = {
+type ApiError = {
   error: string;
 };
 
