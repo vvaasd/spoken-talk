@@ -2,6 +2,15 @@ import { joinPaths } from '../lib/utils';
 import { ApiResponse } from '../types';
 import { type Method, API_PATHS, BASE_API_URL } from './const';
 
+// prevent multiple refreshing
+let isRefreshing = false;
+let failedQueue: Array<(err?: Error) => void> = [];
+
+const processQueue = (error?: Error) => {
+  failedQueue.forEach((callback) => callback(error));
+  failedQueue = [];
+};
+
 export const apiClient = async <T>(
   endpoint: string,
   options: RequestInit & { method: Method }
@@ -21,11 +30,40 @@ export const apiClient = async <T>(
 
   // refresh if unauthorized
   if (response.status === 401 && !url.includes(API_PATHS.AUTH.REFRESH)) {
-    const refreshRes = await fetch(BASE_API_URL + API_PATHS.AUTH.REFRESH, {
-      method: 'POST',
-    });
+    if (!isRefreshing) {
+      isRefreshing = true;
 
-    if (refreshRes.ok) {
+      try {
+        const refreshRes = await fetch(
+          joinPaths(BASE_API_URL, API_PATHS.AUTH.REFRESH),
+          {
+            method: 'POST',
+          }
+        );
+
+        if (!refreshRes.ok) {
+          throw new Error('Refresh failed');
+        }
+
+        isRefreshing = false;
+        processQueue();
+
+        response = await targetFetch();
+      } catch (error) {
+        isRefreshing = false;
+        processQueue(error as Error);
+      }
+    } else {
+      await new Promise<void>((resolve, reject) => {
+        failedQueue.push((err) => {
+          if (err) {
+            reject(err);
+          } else {
+            resolve();
+          }
+        });
+      });
+
       response = await targetFetch();
     }
   }
