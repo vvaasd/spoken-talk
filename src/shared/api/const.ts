@@ -1,37 +1,24 @@
-import { isProduction } from '../const';
+import { SITE_URL } from '../const';
 import { joinPaths } from '../lib/utils';
 
-export const METHODS = {
-  GET: 'GET',
-  POST: 'POST',
-  PUT: 'PUT',
-  PATCH: 'PATCH',
-  DELETE: 'DELETE',
-} as const;
+const API_PREFIX = 'api';
+const API_VERSION = 'v1';
 
-export type Method = keyof typeof METHODS;
+export const API_ROOT_PATH = joinPaths(API_PREFIX, API_VERSION);
 
-const HTTP_PREFIX = isProduction ? 'https://' : 'http://';
-const SERVER_URL = process.env.NEXT_PUBLIC_SERVER_URL;
+export const API_URL = joinPaths(SITE_URL, API_ROOT_PATH);
 
-export const API_PREFIX = 'api';
-export const API_VERSION = 'v1';
-
-const BASE_API_SEGMENT = joinPaths(SERVER_URL, API_PREFIX, API_VERSION);
-
-export const BASE_API_URL = HTTP_PREFIX + BASE_API_SEGMENT;
-
-export const API_PATH_BASE_SEGMENTS = {
+const API_SEGMENTS = {
   AUTH: 'auth',
   USER: 'user',
 } as const;
 
-export const API_PATHS = {
+export const API_ENDPOINTS = {
   AUTH: {
-    LOGIN: joinPaths(API_PATH_BASE_SEGMENTS.AUTH, 'login'),
-    REGISTER: joinPaths(API_PATH_BASE_SEGMENTS.AUTH, 'register'),
-    LOGOUT: joinPaths(API_PATH_BASE_SEGMENTS.AUTH, 'logout'),
-    REFRESH: joinPaths(API_PATH_BASE_SEGMENTS.AUTH, 'refresh'),
+    LOGIN: joinPaths(API_SEGMENTS.AUTH, 'login'),
+    REGISTER: joinPaths(API_SEGMENTS.AUTH, 'register'),
+    LOGOUT: joinPaths(API_SEGMENTS.AUTH, 'logout'),
+    REFRESH: joinPaths(API_SEGMENTS.AUTH, 'refresh'),
   },
-  USER: { ME: joinPaths(API_PATH_BASE_SEGMENTS.USER, 'me') },
+  USER: { ME: joinPaths(API_SEGMENTS.USER, 'me') },
 } as const;

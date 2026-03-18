@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { apiClient, API_PATHS } from '@/shared/api';
+import { apiClient, API_ENDPOINTS } from '@/shared/api';
 import { useUserStore } from '../model';
 import { User } from '../types';
 import { USER_QUERY_KEYS } from './const';
@@ -11,7 +11,7 @@ export const useSessionQuery = () => {
     queryKey: [USER_QUERY_KEYS.session()],
     queryFn: async () => {
       try {
-        const user = await apiClient<User>(API_PATHS.USER.ME, {
+        const user = await apiClient<User>(API_ENDPOINTS.USER.ME, {
           method: 'GET',
         });
 

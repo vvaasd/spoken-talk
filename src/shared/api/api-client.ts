@@ -1,6 +1,6 @@
 import { joinPaths } from '../lib/utils';
-import { ApiResponse } from '../types';
-import { type Method, API_PATHS, BASE_API_URL } from './const';
+import { ApiResponse, type HTTPMethod } from '../types';
+import { API_ENDPOINTS, API_URL } from './const';
 
 // prevent multiple refreshing
 let isRefreshing = false;
@@ -13,9 +13,9 @@ const processQueue = (error?: Error) => {
 
 export const apiClient = async <T>(
   endpoint: string,
-  options: RequestInit & { method: Method }
+  options: RequestInit & { method: HTTPMethod }
 ): Promise<T> => {
-  const url = joinPaths(BASE_API_URL, endpoint);
+  const url = joinPaths(API_URL, endpoint);
 
   const targetFetch = async () =>
     fetch(url, {
@@ -29,13 +29,13 @@ export const apiClient = async <T>(
   let response = await targetFetch();
 
   // refresh if unauthorized
-  if (response.status === 401 && !url.includes(API_PATHS.AUTH.REFRESH)) {
+  if (response.status === 401 && !url.includes(API_ENDPOINTS.AUTH.REFRESH)) {
     if (!isRefreshing) {
       isRefreshing = true;
 
       try {
         const refreshRes = await fetch(
-          joinPaths(BASE_API_URL, API_PATHS.AUTH.REFRESH),
+          joinPaths(API_URL, API_ENDPOINTS.AUTH.REFRESH),
           {
             method: 'POST',
           }
