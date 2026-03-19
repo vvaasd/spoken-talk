@@ -9,3 +9,5 @@ export { isProduction } from './is-production';
 export { ROUTER_PATHS, PRIVATE_ROUTER_PATHS } from './router';
 
 export { HTTP_PREFIX, DOMAIN_NAME, SITE_URL } from './url';
+
+export { geistSans, geistMono } from './fonts';
