@@ -30,7 +30,7 @@ export async function POST(request: Request) {
 
     if (existingUser) {
       return NextResponse.json<ApiResponse>(
-        { error: 'User with this email already exists' },
+        { error: 'Пользователь с таким email уже существует' },
         { status: 409 }
       );
     }

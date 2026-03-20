@@ -1,22 +1,12 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
-import { useEffect } from 'react';
-import { useUserStore } from '@/entities/user';
-import { ROUTER_PATHS } from '@/shared/const';
+import { useAuthState } from '@/features/auth';
 import type { DefaultProps } from '@/shared/types';
 
 export const ProtectedProvider = ({ children }: DefaultProps) => {
-  const { push } = useRouter();
-  const isAuth = useUserStore((state) => state.isAuth);
+  const { isLoading, isAuth } = useAuthState();
 
-  useEffect(() => {
-    if (!isAuth) {
-      push(ROUTER_PATHS.HOME + ROUTER_PATHS.LOGIN);
-    }
-  }, [isAuth, push]);
-
-  if (!isAuth) {
+  if (isLoading || !isAuth) {
     return null;
   }
 

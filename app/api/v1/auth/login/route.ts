@@ -30,7 +30,7 @@ export async function POST(request: Request) {
 
     if (!user) {
       return NextResponse.json<ApiResponse>(
-        { error: 'Invalid email or password' },
+        { error: 'Неверный email или пароль' },
         { status: 401 }
       );
     }
@@ -39,7 +39,7 @@ export async function POST(request: Request) {
 
     if (!isPasswordValid) {
       return NextResponse.json<ApiResponse>(
-        { error: 'Invalid email or password' },
+        { error: 'Неверный email или пароль' },
         { status: 401 }
       );
     }
