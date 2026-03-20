@@ -5,23 +5,24 @@ import { useForm } from 'react-hook-form';
 import {
   loginSchema,
   useLoginMutation,
+  type LoginInput,
   type LoginSchema,
-} from '@/features/auth'; // Укажите ваш путь к файлу со схемой
+} from '@/features/auth';
 
 export default function Login() {
   const {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<LoginSchema>({
+  } = useForm<LoginInput>({
     resolver: zodResolver(loginSchema),
   });
 
   const { mutate } = useLoginMutation();
 
-  const onSubmit = (data: LoginSchema) => {
+  const onSubmit = (data: LoginInput) => {
     console.log('Данные логина:', data);
-    mutate(data);
+    mutate(data as LoginSchema);
   };
 
   return (
@@ -42,6 +43,13 @@ export default function Login() {
         {errors.password && (
           <span style={{ color: 'red' }}>{errors.password.message}</span>
         )}
+      </div>
+
+      <div>
+        <label>
+          <input type="checkbox" {...register('rememberMe')} />
+          Запомнить меня
+        </label>
       </div>
 
       <button type="submit">Войти</button>
