@@ -22,7 +22,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const { email, password } = result.data;
+    const { email, password, rememberMe } = result.data;
 
     const user = await prisma.user.findUnique({
       where: { email },
@@ -52,7 +52,12 @@ export async function POST(request: Request) {
       data: { id: user.id, email: user.email, nickname: user.nickname },
     });
 
-    setAuthCookies(response, accessToken, refreshTokenRecord.refreshToken);
+    setAuthCookies(
+      response,
+      accessToken,
+      refreshTokenRecord.refreshToken,
+      rememberMe
+    );
 
     return response;
   } catch (error) {
