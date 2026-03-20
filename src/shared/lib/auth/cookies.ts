@@ -15,16 +15,17 @@ const cookieOptions = {
 export function setAuthCookies(
   response: NextResponse,
   accessToken: string,
-  refreshToken: string
+  refreshToken: string,
+  rememberMe: boolean = true
 ) {
   response.cookies.set('token', accessToken, {
     ...cookieOptions,
-    maxAge: ACCESS_TOKEN_MAX_AGE,
+    ...(rememberMe && { maxAge: ACCESS_TOKEN_MAX_AGE }),
   });
 
   response.cookies.set('refreshToken', refreshToken, {
     ...cookieOptions,
-    maxAge: REFRESH_TOKEN_MAX_AGE,
+    ...(rememberMe && { maxAge: REFRESH_TOKEN_MAX_AGE }),
   });
 }
 
