@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { GlobalProvider } from '@/app/providers';
-import { geistSans, geistMono } from '@/shared/const';
+import { Header } from '@/widgets/header';
+import { inter } from '@/shared/const';
 import {
   constructMetadata,
   JsonLd,
@@ -9,6 +10,7 @@ import {
 } from '@/shared/lib/seo';
 import { cn } from '@/shared/lib/utils';
 import type { DefaultProps } from '@/shared/types';
+import '@/shared/styles/index.css';
 
 export const metadata: Metadata = constructMetadata({
   title: {
@@ -22,11 +24,13 @@ export const metadata: Metadata = constructMetadata({
 
 export default function RootLayout({ children }: DefaultProps) {
   return (
-    <html lang="ru">
-      <body
-        className={cn(geistSans.variable, geistMono.variable, 'antialiased')}>
+    <html lang="ru" suppressHydrationWarning>
+      <body className={cn(inter.variable, 'flex min-h-screen flex-col')}>
         <JsonLd data={globalJsonLd} />
-        <GlobalProvider>{children}</GlobalProvider>
+        <GlobalProvider>
+          <Header />
+          <main className="container flex-1">{children}</main>
+        </GlobalProvider>
       </body>
     </html>
   );

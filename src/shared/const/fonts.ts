@@ -1,14 +1,8 @@
-// shared/lib/fonts.ts
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Inter } from 'next/font/google';
 
-export const geistSans = Geist({
-  variable: '--font-geist-sans',
+export const inter = Inter({
   subsets: ['latin'],
+  variable: '--font-sans',
   display: 'swap',
-});
-
-export const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
-  display: 'swap',
+  weight: ['400', '500', '600', '700'],
 });

@@ -1,11 +1,11 @@
 import type { DefaultProps } from '@/shared/types';
-import { AuthProvider } from './auth-provider';
 import { QueryProvider } from './query-provider';
+import { ThemeProvider } from './theme-provider';
 
 export const GlobalProvider = ({ children }: DefaultProps) => {
   return (
-    <QueryProvider>
-      <AuthProvider>{children}</AuthProvider>
-    </QueryProvider>
+    <ThemeProvider>
+      <QueryProvider>{children}</QueryProvider>
+    </ThemeProvider>
   );
 };
