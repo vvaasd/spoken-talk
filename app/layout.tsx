@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { GlobalProvider } from '@/app/providers';
+import { Footer } from '@/widgets/footer';
 import { Header } from '@/widgets/header';
-import { inter } from '@/shared/const';
+import { inter, ROUTER_PATHS } from '@/shared/const';
 import {
   constructMetadata,
   JsonLd,
@@ -14,12 +15,13 @@ import '@/shared/styles/index.css';
 
 export const metadata: Metadata = constructMetadata({
   title: {
-    default: `Прокачай свою речь | ${SITE_NAME}`,
+    default: `Умный тренажер публичных выступлений | ${SITE_NAME}`,
     template: `%s | ${SITE_NAME}`,
   },
-  description: '',
+  description:
+    'СпокенТок — платформа для анализа и развития ораторских навыков. Загрузите аудио, найдите слова-паразиты и тренируйте речь с помощью ИИ.',
   ogImage: '',
-  path: '/',
+  path: ROUTER_PATHS.HOME,
 });
 
 export default function RootLayout({ children }: DefaultProps) {
@@ -29,7 +31,8 @@ export default function RootLayout({ children }: DefaultProps) {
         <JsonLd data={globalJsonLd} />
         <GlobalProvider>
           <Header />
-          <main className="container flex-1">{children}</main>
+          <main className="container flex-1 py-8">{children}</main>
+          <Footer />
         </GlobalProvider>
       </body>
     </html>
