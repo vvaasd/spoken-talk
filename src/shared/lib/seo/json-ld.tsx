@@ -37,7 +37,8 @@ export const globalJsonLd: JsonLdObject[] = [
     name: SITE_NAME,
     alternateName: ALTERNATE_NAME,
     url: SITE_URL,
-    description: '',
+    description:
+      'Платформа для анализа и развития ораторских навыков. Загрузите аудио, найдите слова-паразиты и тренируйте речь с помощью ИИ.',
   },
   {
     '@context': 'https://schema.org',
@@ -46,6 +47,7 @@ export const globalJsonLd: JsonLdObject[] = [
     name: SITE_NAME,
     alternateName: ALTERNATE_NAME,
     inLanguage: 'ru-RU',
-    description: '',
+    description:
+      'Платформа для анализа и развития ораторских навыков. Загрузите аудио, найдите слова-паразиты и тренируйте речь с помощью ИИ.',
   },
 ];

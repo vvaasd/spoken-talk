@@ -1,4 +1,5 @@
 import Link, { LinkProps } from 'next/link';
+import { Logo as LogoSvg } from '../../assets/svg';
 import { ROUTER_PATHS } from '../../const';
 import { cn } from '../../lib/utils';
 
@@ -16,9 +17,7 @@ export const Logo = ({ className, ...props }: LogoProps) => {
       )}
       {...props}
       href={ROUTER_PATHS.HOME}>
-      <div className="bg-primary/10 flex size-8 shrink-0 items-center justify-center rounded-lg">
-        <div className="bg-primary size-4 rounded-sm" />
-      </div>
+      <LogoSvg className="size-8 shrink-0" />
       <span className="text-lg font-semibold tracking-tight">СпокенТок</span>
     </Link>
   );

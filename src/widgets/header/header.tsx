@@ -10,7 +10,7 @@ import { HeaderNav } from './ui';
 
 export const Header = () => {
   return (
-    <header className="border-border/40 bg-background/95 supports-backdrop-filter:bg-background/60 sticky top-0 z-50 w-full border-b backdrop-blur">
+    <header className="border-border/60 bg-background/95 supports-backdrop-filter:bg-background/60 sticky top-0 z-50 w-full border-b backdrop-blur">
       <div className="container flex h-16 items-center justify-between p-0">
         <Logo />
 
@@ -27,7 +27,7 @@ export const Header = () => {
                     Вход
                   </Link>
                 </Button>
-                <Button asChild>
+                <Button asChild size="lg">
                   <Link href={ROUTER_PATHS.HOME + ROUTER_PATHS.REGISTER}>
                     <LogIn className="mr-2 h-4 w-4" />
                     Регистрация
