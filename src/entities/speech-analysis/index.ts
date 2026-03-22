@@ -2,7 +2,7 @@ export type {
   SpeechItem,
   RawSpeechTimecode,
   SpeechTimecode,
-  SpeechSessionStatus,
+  SpeechAnalysisStatus,
   SpeechMetrics,
 } from './types';
 

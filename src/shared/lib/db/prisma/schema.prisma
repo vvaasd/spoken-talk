@@ -7,13 +7,13 @@ datasource db {
 }
 
 model User {
-  id               String   @id @default(cuid())
-  email            String   @unique
-  nickname         String?
-  password         String
-  createdAt        DateTime @default(now())
-  tokens           Token[]
-  analysisSessions AnalysisSession[]
+  id             String           @id @default(cuid())
+  email          String           @unique
+  nickname       String?
+  password       String
+  createdAt      DateTime         @default(now())
+  tokens         Token[]
+  speechAnalyses SpeechAnalysis[]
 }
 
 model Token {
@@ -25,29 +25,29 @@ model Token {
   user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
-enum SessionStatus {
+enum AnalysisStatus {
   PENDING
   SUCCESS
   ERROR
 }
 
-model AnalysisSession {
-  id                   String        @id @default(cuid())
-  userId               String
-  user                 User          @relation(fields: [userId], references: [id])
-  status               SessionStatus @default(PENDING)
-  audioUrl             String
+model SpeechAnalysis {
+  id       String         @id @default(cuid())
+  userId   String
+  user     User           @relation(fields: [userId], references: [id])
+  status   AnalysisStatus @default(PENDING)
+  audioUrl String
 
   // Агрегированная аналитика
   timecodes            Json?
-  durationSec          Int?          // Длительность аудио в секундах
-  totalWords           Int?          // Общее количество слов
-  wpm                  Float?        // Темп речи (слов в минуту)
-  parasitePercent      Float?        // Процент слов-паразитов
-  pausesPercent        Float?        // Процент времени, ушедшего на длинные паузы
-  badIntonationPercent Float?        // Процент слов с плохой интонацией
-  overallScore         Int?          // Общий балл сессии (0-100)
+  durationSec          Int? // Длительность аудио в секундах
+  totalWords           Int? // Общее количество слов
+  wpm                  Float? // Темп речи (слов в минуту)
+  parasitePercent      Float? // Процент слов-паразитов
+  pausesPercent        Float? // Процент времени, ушедшего на длинные паузы
+  badIntonationPercent Float? // Процент слов с плохой интонацией
+  overallScore         Int? // Общий балл сессии (0-100)
 
-  createdAt            DateTime      @default(now())
-  updatedAt            DateTime      @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }

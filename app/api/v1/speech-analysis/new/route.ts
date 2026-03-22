@@ -3,7 +3,7 @@ import {
   NewSpeechAnalysisRequest,
   NewSpeechAnalysisResponse,
 } from '@/features/speech-analysis';
-import { createAnalysisSession } from '@/features/speech-analysis/server';
+import { createSpeechAnalysis } from '@/features/speech-analysis/server';
 import { getAuthSessionFromRequest } from '@/entities/auth';
 import { ApiResponse } from '@/shared/types';
 
@@ -17,13 +17,13 @@ export async function POST(request: NextRequest) {
     if (!fileKey)
       return NextResponse.json({ error: 'Missing fileKey' }, { status: 400 });
 
-    const sessionId = await createAnalysisSession(
+    const analysisId = await createSpeechAnalysis(
       payload.userId as string,
       fileKey
     );
 
     return NextResponse.json<ApiResponse<NewSpeechAnalysisResponse>>({
-      data: { sessionId },
+      data: { analysisId },
     });
   } catch (error) {
     console.error('Ошибка старта анализа:', error);

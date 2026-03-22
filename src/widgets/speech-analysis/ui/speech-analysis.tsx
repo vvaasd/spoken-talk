@@ -33,7 +33,7 @@ export const SpeechAnalysis = () => {
   const { isAuth } = useAuthState();
   console.log(isAuth);
 
-  const [sessionId, setSessionId] = useState<string | null>(null);
+  const [analysisId, setAnalysisId] = useState<string | null>(null);
 
   const { control, isError, isSuccess, error, progress, isPending } =
     useUploadFile({
@@ -43,11 +43,11 @@ export const SpeechAnalysis = () => {
         const fileKey = data.file.objectInfo.key;
 
         try {
-          const { sessionId } = await newAnalysisMutation.mutateAsync({
+          const { analysisId } = await newAnalysisMutation.mutateAsync({
             fileKey,
           });
 
-          setSessionId(sessionId);
+          setAnalysisId(analysisId);
         } catch (err) {
           //!: handle error
           console.error('Не удалось запустить нейронку:', err);
@@ -58,11 +58,14 @@ export const SpeechAnalysis = () => {
   const newAnalysisMutation = useNewSpeechAnalysisMutation();
   const analysisQuery = usePollingSpeechAnalysisQuery(
     {
-      sessionId: sessionId || '',
+      analysisId: analysisId || '',
     },
     true
   );
-  console.log(analysisQuery);
+  console.log(
+    analysisQuery.data?.analysisId,
+    analysisQuery.data?.analysisStatus
+  );
 
   console.log(
     'isError',
@@ -93,10 +96,10 @@ export const SpeechAnalysis = () => {
             <SelectValue placeholder="Выберите сессию" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="new">Новая сессия</SelectItem>
-            {mockHistory.map((session) => (
-              <SelectItem key={session.id} value={session.id}>
-                Сессия от {session.date}
+            <SelectItem value="new">Новый анализ</SelectItem>
+            {mockHistory.map((analysis) => (
+              <SelectItem key={analysis.id} value={analysis.id}>
+                Анализ от {analysis.date}
               </SelectItem>
             ))}
           </SelectContent>

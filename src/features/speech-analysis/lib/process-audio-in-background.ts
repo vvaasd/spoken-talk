@@ -3,9 +3,9 @@ import {
   mapTimecodes,
   RawSpeechTimecode,
 } from '@/entities/speech-analysis';
-import { updateSession } from '@/entities/speech-analysis/server';
+import { updateAnalysis } from '@/entities/speech-analysis/server';
 
-export async function processAudioInBackground(sessionId: string) {
+export async function processAudioInBackground(analysisId: string) {
   try {
     await new Promise((resolve) => setTimeout(resolve, 10000));
     const aiResponse: RawSpeechTimecode[] = [];
@@ -13,20 +13,20 @@ export async function processAudioInBackground(sessionId: string) {
     const timecodes = mapTimecodes(aiResponse);
     const metrics = calculateSpeechMetrics(timecodes);
 
-    await updateSession(sessionId, {
+    await updateAnalysis(analysisId, {
       status: 'SUCCESS',
       ...metrics,
       timecodes,
     });
   } catch (error) {
-    console.error(`[Background Job Error] Сессия ${sessionId}:`, error);
+    console.error(`[Background Job Error] Анализ ${analysisId}:`, error);
     try {
-      await updateSession(sessionId, {
+      await updateAnalysis(analysisId, {
         status: 'ERROR',
       });
     } catch (dbError) {
       console.error(
-        `Не удалось обновить статус ERROR для сессии ${sessionId}:`,
+        `Не удалось обновить статус ERROR для анализа ${analysisId}:`,
         dbError
       );
     }

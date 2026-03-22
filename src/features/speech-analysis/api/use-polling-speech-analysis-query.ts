@@ -9,13 +9,13 @@ import { SPEECH_ANALYSIS_QUERY_KEYS } from './const';
 const POLLING_INTERVAL = 3000;
 
 export const usePollingSpeechAnalysisQuery = (
-  { sessionId }: GetSpeechAnalysisRequest,
+  { analysisId }: GetSpeechAnalysisRequest,
   isPolling: boolean
 ) => {
-  const params = new URLSearchParams({ sessionId });
+  const params = new URLSearchParams({ analysisId });
 
   return useQuery({
-    queryKey: [SPEECH_ANALYSIS_QUERY_KEYS.session(sessionId)],
+    queryKey: [SPEECH_ANALYSIS_QUERY_KEYS.analysis(analysisId)],
     queryFn: async () => {
       const data = await apiClient<GetSpeechAnalysisResponse>(
         `${API_ENDPOINTS.SPEECH_ANALYSIS.GET}?${params.toString()}`,
@@ -26,11 +26,10 @@ export const usePollingSpeechAnalysisQuery = (
 
       return data;
     },
-    enabled: Boolean(sessionId) && isPolling,
+    enabled: Boolean(analysisId) && isPolling,
     refetchInterval: (query) => {
       const data = query.state.data;
-
-      if (data && data.sessionStatus !== 'PENDING') {
+      if (data && data.analysisStatus !== 'PENDING') {
         return false;
       }
       return POLLING_INTERVAL;
