@@ -1,1 +1,1 @@
-export { getSessionById, createSession, updateSession } from './lib/db';
+export { getAnalysisById, createAnalysis, updateAnalysis } from './lib/db';

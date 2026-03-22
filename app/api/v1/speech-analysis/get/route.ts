@@ -3,7 +3,7 @@ import {
   GetSpeechAnalysisRequest,
   GetSpeechAnalysisResponse,
 } from '@/features/speech-analysis';
-import { getAnalysisSession } from '@/features/speech-analysis/server';
+import { getSpeechAnalysis } from '@/features/speech-analysis/server';
 import { getAuthSessionFromRequest } from '@/entities/auth';
 import { ApiResponse } from '@/shared/types';
 
@@ -14,25 +14,28 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
     const searchParams = request.nextUrl.searchParams;
-    const { sessionId } = Object.fromEntries(
+    const { analysisId } = Object.fromEntries(
       searchParams.entries()
     ) as GetSpeechAnalysisRequest;
 
-    if (!sessionId)
-      return NextResponse.json({ error: 'Missing sessionId' }, { status: 400 });
+    if (!analysisId)
+      return NextResponse.json(
+        { error: 'Missing analysisId' },
+        { status: 400 }
+      );
 
-    const sessionData = await getAnalysisSession(sessionId);
+    const analysisData = await getSpeechAnalysis(analysisId);
 
-    if (!sessionData) {
+    if (!analysisData) {
       return NextResponse.json<ApiResponse>(
-        { error: 'Сессия не найдена' },
+        { error: 'Анализ не найден' },
         { status: 404 }
       );
     }
 
     return NextResponse.json<ApiResponse<GetSpeechAnalysisResponse>>({
-      message: 'Сессия успешно получена',
-      data: sessionData,
+      message: 'Анализ успешно получен',
+      data: analysisData,
     });
   } catch (error) {
     console.error('Ошибка получения анализа:', error);

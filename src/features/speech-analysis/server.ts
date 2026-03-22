@@ -1,5 +1,5 @@
 export {
   processAudioInBackground,
-  createAnalysisSession,
-  getAnalysisSession,
+  createSpeechAnalysis,
+  getSpeechAnalysis,
 } from './lib';

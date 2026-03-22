@@ -1,19 +1,19 @@
 import { SpeechTimecode } from '@/entities/speech-analysis';
-import { getSessionById } from '@/entities/speech-analysis/server';
+import { getAnalysisById } from '@/entities/speech-analysis/server';
 import type { GetSpeechAnalysisResponse } from '../types';
 
-export async function getAnalysisSession(
-  sessionId: string
+export async function getSpeechAnalysis(
+  analysisId: string
 ): Promise<GetSpeechAnalysisResponse | null> {
-  const session = await getSessionById(sessionId);
+  const analysis = await getAnalysisById(analysisId);
 
-  if (!session) {
+  if (!analysis) {
     return null;
   }
 
   const {
     id,
-    status: sessionStatus,
+    status: analysisStatus,
     updatedAt,
     durationSec,
     totalWords,
@@ -22,15 +22,15 @@ export async function getAnalysisSession(
     pausesPercent,
     badIntonationPercent,
     overallScore,
-  } = session;
+  } = analysis;
 
   return {
-    sessionId: id,
-    sessionStatus,
+    analysisId: id,
+    analysisStatus,
     updatedAt: updatedAt.toISOString(),
-    ...(sessionStatus === 'SUCCESS'
+    ...(analysisStatus === 'SUCCESS'
       ? {
-          timecodes: (session.timecodes as SpeechTimecode[]) ?? [],
+          timecodes: (analysis.timecodes as SpeechTimecode[]) ?? [],
           metrics: {
             durationSec: durationSec ?? 0,
             totalWords: totalWords ?? 0,

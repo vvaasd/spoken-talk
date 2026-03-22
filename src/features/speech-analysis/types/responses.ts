@@ -1,16 +1,16 @@
 import type {
   SpeechTimecode,
-  SpeechSessionStatus,
+  SpeechAnalysisStatus,
   SpeechMetrics,
 } from '@/entities/speech-analysis';
 
 export type NewSpeechAnalysisResponse = {
-  sessionId: string;
+  analysisId: string;
 };
 
 export type GetSpeechAnalysisResponse = {
-  sessionId: string;
-  sessionStatus: SpeechSessionStatus;
+  analysisId: string;
+  analysisStatus: SpeechAnalysisStatus;
   updatedAt: string;
 
   timecodes?: SpeechTimecode[];

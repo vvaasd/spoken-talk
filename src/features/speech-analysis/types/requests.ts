@@ -3,5 +3,5 @@ export type NewSpeechAnalysisRequest = {
 };
 
 export type GetSpeechAnalysisRequest = {
-  sessionId: string;
+  analysisId: string;
 };

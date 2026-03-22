@@ -1,3 +1,3 @@
-export { getSessionById } from './get-session-by-id';
-export { createSession } from './create-session';
-export { updateSession } from './update-session';
+export { getAnalysisById } from './get-analysis-by-id';
+export { createAnalysis } from './create-analysis';
+export { updateAnalysis } from './update-analysis';

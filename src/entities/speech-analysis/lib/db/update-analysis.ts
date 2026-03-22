@@ -1,11 +1,11 @@
 import type { Prisma } from '@prisma/client';
 import { prisma } from '@/shared/lib/db';
 
-export const updateSession = async (
+export const updateAnalysis = async (
   id: string,
-  data: Prisma.AnalysisSessionUpdateInput
+  data: Prisma.SpeechAnalysisUpdateInput
 ) => {
-  return prisma.analysisSession.update({
+  return prisma.speechAnalysis.update({
     where: { id },
     data,
   });
