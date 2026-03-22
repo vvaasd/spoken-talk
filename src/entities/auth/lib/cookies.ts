@@ -1,9 +1,6 @@
 import { type NextResponse } from 'next/server';
-import {
-  ACCESS_TOKEN_MAX_AGE,
-  REFRESH_TOKEN_MAX_AGE,
-  isProduction,
-} from '../../const';
+import { isProduction } from '@/shared/const';
+import { ACCESS_TOKEN_MAX_AGE, REFRESH_TOKEN_MAX_AGE } from '../const';
 
 const cookieOptions = {
   httpOnly: true,

@@ -1,4 +1,10 @@
-export { signToken, verifyToken, getTokenFromRequest } from './jwt';
+export {
+  signToken,
+  verifyToken,
+  getTokenFromRequest,
+  getAuthSessionFromRequest,
+  getAuthSession,
+} from './jwt';
 export {
   generateRefreshToken,
   verifyRefreshToken,

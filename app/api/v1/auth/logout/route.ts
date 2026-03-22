@@ -1,5 +1,5 @@
 import { type NextRequest, NextResponse } from 'next/server';
-import { revokeRefreshToken, clearAuthCookies } from '@/shared/lib/auth';
+import { revokeRefreshToken, clearAuthCookies } from '@/entities/auth';
 import type { ApiResponse } from '@/shared/types';
 
 export async function POST(request: NextRequest) {
@@ -21,7 +21,7 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     console.error('Logout error:', error);
     return NextResponse.json<ApiResponse>(
-      { error: 'Internal server error' },
+      { error: 'Ошибка сервера' },
       { status: 500 }
     );
   }

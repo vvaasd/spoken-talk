@@ -1,3 +1,5 @@
+'use client';
+
 import { useAuthState } from '../../hooks';
 import { AuthViewProps } from './auth-view.types';
 

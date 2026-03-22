@@ -7,12 +7,13 @@ datasource db {
 }
 
 model User {
-  id        String   @id @default(cuid())
-  email     String   @unique
-  nickname  String?
-  password  String
-  createdAt DateTime @default(now())
-  tokens    Token[]
+  id               String   @id @default(cuid())
+  email            String   @unique
+  nickname         String?
+  password         String
+  createdAt        DateTime @default(now())
+  tokens           Token[]
+  analysisSessions AnalysisSession[]
 }
 
 model Token {
@@ -22,4 +23,31 @@ model Token {
   expiresAt    DateTime
   createdAt    DateTime @default(now())
   user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+enum SessionStatus {
+  PENDING
+  SUCCESS
+  ERROR
+}
+
+model AnalysisSession {
+  id                   String        @id @default(cuid())
+  userId               String
+  user                 User          @relation(fields: [userId], references: [id])
+  status               SessionStatus @default(PENDING)
+  audioUrl             String
+
+  // Агрегированная аналитика
+  timecodes            Json?
+  durationSec          Int?          // Длительность аудио в секундах
+  totalWords           Int?          // Общее количество слов
+  wpm                  Float?        // Темп речи (слов в минуту)
+  parasitePercent      Float?        // Процент слов-паразитов
+  pausesPercent        Float?        // Процент времени, ушедшего на длинные паузы
+  badIntonationPercent Float?        // Процент слов с плохой интонацией
+  overallScore         Int?          // Общий балл сессии (0-100)
+
+  createdAt            DateTime      @default(now())
+  updatedAt            DateTime      @updatedAt
 }

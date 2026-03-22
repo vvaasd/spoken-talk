@@ -63,6 +63,7 @@ const eslintConfig = defineConfig([
   },
 
   globalIgnores([
+    'src/shared/ui/kit/wave-cn/**',
     'node_modules/**',
     'plop-templates/**',
     '.next/**',

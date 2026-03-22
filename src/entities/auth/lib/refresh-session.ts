@@ -1,6 +1,6 @@
 import { type NextRequest } from 'next/server';
-import { API_ROOT_PATH, API_ENDPOINTS } from '../../api/const';
-import { joinPaths } from '../utils';
+import { API_ROOT_PATH, API_ENDPOINTS } from '@/shared/api/const';
+import { joinPaths } from '@/shared/lib/utils';
 import { verifyToken } from './jwt';
 
 export async function refreshAuthSession(request: NextRequest) {

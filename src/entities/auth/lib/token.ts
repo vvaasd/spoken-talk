@@ -1,5 +1,5 @@
-import { REFRESH_TOKEN_EXPIRY_DAYS } from '../../const';
-import { prisma } from '../db';
+import { prisma } from '@/shared/lib/db';
+import { REFRESH_TOKEN_EXPIRY_DAYS } from '../const';
 
 function generateRandomHex(length: number): string {
   const bytes = new Uint8Array(length);
