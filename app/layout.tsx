@@ -31,7 +31,7 @@ export default function RootLayout({ children }: DefaultProps) {
         <JsonLd data={globalJsonLd} />
         <GlobalProvider>
           <Header />
-          <main className="container flex-1 py-8">{children}</main>
+          {children}
           <Footer />
         </GlobalProvider>
       </body>

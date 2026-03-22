@@ -26,3 +26,19 @@ export { Label } from './label';
 export { Separator } from './separator';
 export { Skeleton } from './skeleton';
 export { Toaster } from './sonner';
+export { UploadButton } from './upload-button';
+export { UploadDropzone } from './upload-dropzone';
+export {
+  Select,
+  SelectGroup,
+  SelectValue,
+  SelectTrigger,
+  SelectContent,
+  SelectLabel,
+  SelectItem,
+  SelectSeparator,
+  SelectScrollUpButton,
+  SelectScrollDownButton,
+} from './select';
+export { WaveTimeline } from './wave-cn';
+export { Slider } from './slider';

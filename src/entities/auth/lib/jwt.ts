@@ -1,4 +1,5 @@
 import { SignJWT, jwtVerify, type JWTPayload } from 'jose';
+import { cookies } from 'next/headers';
 import { NextRequest } from 'next/server';
 
 const secretKey = process.env.JWT_SECRET;
@@ -38,4 +39,26 @@ export function getTokenFromRequest(request: NextRequest): string | null {
   }
 
   return null;
+}
+
+export async function getAuthSessionFromRequest(request: NextRequest) {
+  const token = request.cookies.get('token')?.value;
+
+  if (!token) return null;
+
+  const payload = await verifyToken(token);
+  if (!payload || !payload.userId) return null;
+
+  return payload;
+}
+
+export async function getAuthSession() {
+  const cookieStore = await cookies();
+  const token = cookieStore.get('token')?.value;
+  if (!token) return null;
+
+  const payload = await verifyToken(token);
+  if (!payload || !payload.userId) return null;
+
+  return payload;
 }

@@ -1,0 +1,32 @@
+import { NextRequest, NextResponse } from 'next/server';
+import {
+  NewSpeechAnalysisRequest,
+  NewSpeechAnalysisResponse,
+} from '@/features/speech-analysis';
+import { createAnalysisSession } from '@/features/speech-analysis/server';
+import { getAuthSessionFromRequest } from '@/entities/auth';
+import { ApiResponse } from '@/shared/types';
+
+export async function POST(request: NextRequest) {
+  try {
+    const payload = await getAuthSessionFromRequest(request);
+    if (!payload)
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+
+    const { fileKey } = (await request.json()) as NewSpeechAnalysisRequest;
+    if (!fileKey)
+      return NextResponse.json({ error: 'Missing fileKey' }, { status: 400 });
+
+    const sessionId = await createAnalysisSession(
+      payload.userId as string,
+      fileKey
+    );
+
+    return NextResponse.json<ApiResponse<NewSpeechAnalysisResponse>>({
+      data: { sessionId },
+    });
+  } catch (error) {
+    console.error('Ошибка старта анализа:', error);
+    return NextResponse.json({ error: 'Ошибка сервера' }, { status: 500 });
+  }
+}

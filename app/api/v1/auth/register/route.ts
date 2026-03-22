@@ -1,16 +1,16 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import { registerSchema } from '@/features/auth';
-import type { User } from '@/entities/user';
 import {
   hashPassword,
   signToken,
   generateRefreshToken,
   setAuthCookies,
-} from '@/shared/lib/auth';
+} from '@/entities/auth';
+import type { User } from '@/entities/user';
 import { prisma } from '@/shared/lib/db';
 import type { ApiResponse } from '@/shared/types';
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
 
@@ -56,7 +56,7 @@ export async function POST(request: Request) {
   } catch (error) {
     console.error('Registration error:', error);
     return NextResponse.json<ApiResponse>(
-      { error: 'Internal server error' },
+      { error: 'Ошибка сервера' },
       { status: 500 }
     );
   }

@@ -1,5 +1,3 @@
-'use client';
-
 import { User, LogIn } from 'lucide-react';
 import Link from 'next/link';
 import { AuthView } from '@/features/auth';
@@ -11,7 +9,7 @@ import { HeaderNav } from './ui';
 export const Header = () => {
   return (
     <header className="border-border/60 bg-background/95 supports-backdrop-filter:bg-background/60 sticky top-0 z-50 w-full border-b backdrop-blur">
-      <div className="container flex h-16 items-center justify-between p-0">
+      <div className="container flex h-16 items-center justify-between">
         <Logo />
 
         <HeaderNav />

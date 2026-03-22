@@ -5,13 +5,13 @@ import { useTheme } from 'next-themes';
 import { Button } from '../kit';
 
 export const ThemeSwitcher = () => {
-  const { theme, setTheme } = useTheme();
+  const { setTheme } = useTheme();
 
   return (
     <Button
       variant="ghost"
       size="icon"
-      onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+      onClick={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
       aria-label="Переключить тему">
       <Sun className="h-[1.2rem] w-[1.2rem] dark:opacity-0" />
       <Moon className="absolute h-[1.2rem] w-[1.2rem] not-dark:opacity-0" />

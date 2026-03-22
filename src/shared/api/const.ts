@@ -11,6 +11,8 @@ export const API_URL = joinPaths(SITE_URL, API_ROOT_PATH);
 const API_SEGMENTS = {
   AUTH: 'auth',
   USER: 'user',
+  S3: 's3',
+  SPEECH_ANALYSIS: 'speech-analysis',
 } as const;
 
 export const API_ENDPOINTS = {
@@ -21,4 +23,15 @@ export const API_ENDPOINTS = {
     REFRESH: joinPaths(API_SEGMENTS.AUTH, 'refresh'),
   },
   USER: { ME: joinPaths(API_SEGMENTS.USER, 'me') },
+  SPEECH_ANALYSIS: {
+    NEW: joinPaths(API_SEGMENTS.SPEECH_ANALYSIS, 'new'),
+    GET: joinPaths(API_SEGMENTS.SPEECH_ANALYSIS, 'get'),
+  },
+  S3: {
+    UPLOAD: joinPaths(API_SEGMENTS.S3, 'upload'),
+  },
+} as const;
+
+export const S3_API_ROUTES = {
+  SPEECH: 'speech',
 } as const;
