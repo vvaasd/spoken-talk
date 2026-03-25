@@ -3,6 +3,7 @@ export { RHFError } from './rhf-error';
 export { RHFInput } from './rhf-input';
 export { Logo } from './logo';
 export { ThemeSwitcher } from './theme-switcher';
+export { StatusProgressBar } from './status-progress-bar';
 export {
   AlertDialogWrapper,
   type AlertDialogWrapperProps,

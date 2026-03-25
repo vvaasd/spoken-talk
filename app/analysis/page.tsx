@@ -10,7 +10,7 @@ export const metadata = constructMetadata({
 
 export default function AnalysisPage() {
   return (
-    <main className="container py-8">
+    <main className="container py-10">
       <Toaster />
       <div className="min-h-full">
         <div className="mb-6">

@@ -57,3 +57,13 @@ export {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from './alert-dialog';
+export {
+  type GaugeProps,
+  Gauge,
+  GaugeIndicator,
+  GaugeCombined,
+  GaugeLabel,
+  GaugeRange,
+  GaugeTrack,
+  GaugeValueText,
+} from './gauge';

@@ -21,6 +21,7 @@ export {
   SpeechAnalysisActions,
   SpeechAnalysisStatus,
   SpeechAnalysisErrorActions,
+  SpeechAnalysisSuccessActions,
 } from './ui';
 
 export { useSpeechAnalysisFlow } from './hooks';

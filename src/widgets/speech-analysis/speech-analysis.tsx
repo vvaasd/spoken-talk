@@ -6,6 +6,7 @@ import {
   SpeechAnalysisErrorActions,
   useSpeechAnalysisFlow,
   useSpeechAnalysisStore,
+  SpeechAnalysisSuccessActions,
 } from '@/features/speech-analysis';
 import {
   ACCEPTED_AUDIO_FORMATS,
@@ -75,7 +76,7 @@ export const SpeechAnalysis = () => {
         open={isDialogOpen}
         saved={analysisStatus === 'success'}
       />
-      <div className="relative flex min-h-[calc(100vh-4rem-1px-5rem-1px-4rem-92px-24px)] grow flex-col gap-6">
+      <div className="relative flex min-h-[calc(100vh-5rem-1px-5rem-1px-4rem-92px-24px)] grow flex-col gap-4">
         <SpeechAnalysisActions
           showResetButton={hasFile}
           onResetAll={onResetAll}
@@ -105,6 +106,12 @@ export const SpeechAnalysis = () => {
         />
 
         <SpeechAnalysisResults metrics={analysisData?.metrics} />
+        {analysisStatus === 'success' && (
+          <SpeechAnalysisSuccessActions
+            onResetAll={onResetAll}
+            className="mt-4"
+          />
+        )}
       </div>
     </>
   );

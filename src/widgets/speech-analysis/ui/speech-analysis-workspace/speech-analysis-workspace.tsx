@@ -37,7 +37,9 @@ export const SpeechAnalysisWorkspace = ({
         timecodes={analysisData?.timecodes}
         isLoadingTimecodes={isLoadingAnalysis}
       />
-      <SpeechAnalysisStatus status={analysisStatus} errorStage={errorStage} />
+      {analysisStatus !== 'success' && (
+        <SpeechAnalysisStatus status={analysisStatus} errorStage={errorStage} />
+      )}
       {analysisStatus === 'error' && errorSlot}
       {analysisStatus === 'idle' && (
         <AuthView

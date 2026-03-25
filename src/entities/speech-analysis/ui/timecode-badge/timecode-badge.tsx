@@ -13,10 +13,8 @@ export const TimecodeBadge = ({
     text = content;
   }
   if (type === 'long-pause') {
-    text = 'длинная пауза';
+    text = '[длинная пауза]';
   }
-
-  text = `[${text}]`;
 
   return (
     <Badge

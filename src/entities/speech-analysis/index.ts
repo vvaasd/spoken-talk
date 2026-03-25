@@ -21,6 +21,14 @@ export {
   countTypes,
   mapMetricsForDb,
   mapMetricsFromDb,
+  formatDuration,
 } from './lib';
 
-export { TimecodeBadge, ConfirmResetSpeechAnalysis, TimecodesList } from './ui';
+export {
+  TimecodeBadge,
+  ConfirmResetSpeechAnalysis,
+  TimecodesList,
+  SpeechScoreGauge,
+  SpeechKpiCard,
+  SpeechProblemCard,
+} from './ui';
