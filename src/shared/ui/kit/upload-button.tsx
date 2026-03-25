@@ -1,3 +1,5 @@
+'use client';
+
 import type { UploadHookControl } from '@better-upload/client';
 import { Loader2, Upload } from 'lucide-react';
 import { useId } from 'react';
@@ -16,6 +18,7 @@ type UploadButtonProps = {
   ) => void;
 
   // Add any additional props you need.
+  disabled?: boolean;
 };
 
 export function UploadButton({
@@ -25,6 +28,7 @@ export function UploadButton({
   label = 'Upload file',
   className,
   metadata,
+  disabled,
   uploadOverride,
 }: UploadButtonProps) {
   const id = useId();
@@ -32,7 +36,7 @@ export function UploadButton({
   return (
     <Button
       size="lg"
-      disabled={isPending}
+      disabled={isPending || disabled}
       className={cn('relative', className)}
       type="button">
       <label htmlFor={_id || id} className="absolute inset-0 cursor-pointer">

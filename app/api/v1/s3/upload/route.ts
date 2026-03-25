@@ -2,7 +2,7 @@ import { route, type Router } from '@better-upload/server';
 import { toRouteHandler } from '@better-upload/server/adapters/next';
 import { backblaze } from '@better-upload/server/clients';
 import { getAuthSession } from '@/entities/auth';
-import { MAX_AUDIO_SIZE } from '@/entities/speech-analysis';
+import { MAX_AUDIO_SIZE_MB } from '@/entities/speech-analysis';
 
 export async function POST(req: Request) {
   const s3 = backblaze({
@@ -17,7 +17,7 @@ export async function POST(req: Request) {
     routes: {
       speech: route({
         fileTypes: ['audio/*'],
-        maxFileSize: MAX_AUDIO_SIZE,
+        maxFileSize: MAX_AUDIO_SIZE_MB * 1024 * 1024,
         onBeforeUpload: async ({ file }) => {
           if (!file.type.startsWith('audio/')) {
             throw new Error('Разрешены только аудиофайлы');

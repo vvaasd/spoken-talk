@@ -4,29 +4,32 @@ import type {
   GetSpeechAnalysisRequest,
   GetSpeechAnalysisResponse,
 } from '../types';
-import { SPEECH_ANALYSIS_QUERY_KEYS } from './const';
-
-const POLLING_INTERVAL = 3000;
+import { SPEECH_ANALYSIS_QUERY_KEYS, POLLING_INTERVAL } from './const';
 
 export const usePollingSpeechAnalysisQuery = (
   { analysisId }: GetSpeechAnalysisRequest,
-  isPolling: boolean
+  onPollingError?: (err: unknown) => void
 ) => {
   const params = new URLSearchParams({ analysisId });
 
   return useQuery({
     queryKey: [SPEECH_ANALYSIS_QUERY_KEYS.analysis(analysisId)],
     queryFn: async () => {
-      const data = await apiClient<GetSpeechAnalysisResponse>(
-        `${API_ENDPOINTS.SPEECH_ANALYSIS.GET}?${params.toString()}`,
-        {
-          method: 'GET',
-        }
-      );
+      try {
+        const data = await apiClient<GetSpeechAnalysisResponse>(
+          `${API_ENDPOINTS.SPEECH_ANALYSIS.GET}?${params.toString()}`,
+          {
+            method: 'GET',
+          }
+        );
 
-      return data;
+        return data;
+      } catch (error) {
+        onPollingError?.(error);
+        throw error;
+      }
     },
-    enabled: Boolean(analysisId) && isPolling,
+    enabled: Boolean(analysisId),
     refetchInterval: (query) => {
       const data = query.state.data;
       if (data && data.analysisStatus !== 'PENDING') {
@@ -34,5 +37,6 @@ export const usePollingSpeechAnalysisQuery = (
       }
       return POLLING_INTERVAL;
     },
+    refetchOnWindowFocus: false,
   });
 };

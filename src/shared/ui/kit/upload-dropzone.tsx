@@ -1,7 +1,10 @@
+'use client';
+
 import type { UploadHookControl } from '@better-upload/client';
 import { Loader2, Upload } from 'lucide-react';
 import { useId } from 'react';
 import { useDropzone } from 'react-dropzone';
+import { useIsGlobalDragging } from '../../hooks';
 import { cn } from '../../lib/utils';
 
 type UploadDropzoneBaseProps = {
@@ -10,6 +13,8 @@ type UploadDropzoneBaseProps = {
   title?: string;
   className?: string;
   metadata?: Record<string, unknown>;
+  hidden?: boolean;
+  disabled?: boolean;
   description?:
     | {
         fileTypes?: string;
@@ -38,6 +43,8 @@ type UploadDropzoneProps = UploadDropzoneBaseProps &
   );
 
 export function UploadDropzone(props: UploadDropzoneProps) {
+  const isGlobalDragActive = useIsGlobalDragging();
+
   const {
     control: { upload, isPending },
     multiple = true,
@@ -48,6 +55,8 @@ export function UploadDropzone(props: UploadDropzoneProps) {
     metadata,
     description,
     uploadOverride,
+    hidden,
+    disabled,
   } = props;
   const id = useId();
 
@@ -72,11 +81,15 @@ export function UploadDropzone(props: UploadDropzoneProps) {
           }
         }
       }
-      inputRef.current.value = '';
+      if (inputRef.current) {
+        inputRef.current.value = '';
+      }
     },
     noClick: true,
     multiple,
   });
+
+  if (hidden && !isGlobalDragActive) return null;
 
   return (
     <div
@@ -129,7 +142,7 @@ export function UploadDropzone(props: UploadDropzoneProps) {
           type="file"
           id={_id || id}
           accept={accept}
-          disabled={isPending}
+          disabled={isPending || disabled}
         />
       </label>
 

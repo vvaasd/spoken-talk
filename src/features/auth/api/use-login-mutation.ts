@@ -4,7 +4,7 @@ import { API_ENDPOINTS, apiClient } from '@/shared/api';
 import type { LoginSchema } from '../model';
 
 export const useLoginMutation = () => {
-  const setUser = useUserStore((state) => state.setUser);
+  const { setUser } = useUserStore('setUser');
 
   return useMutation({
     mutationFn: async (data: LoginSchema) => {

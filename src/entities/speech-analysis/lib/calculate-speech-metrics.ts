@@ -1,24 +1,7 @@
 import { SpeechMetrics, SpeechTimecode } from '../types';
 import { calculateOverallScore } from './calculate-overall-score';
 
-export const calculateSpeechMetrics = (
-  timecodes: SpeechTimecode[]
-): SpeechMetrics => {
-  if (timecodes.length < 5) {
-    return {
-      durationSec: 0,
-      totalWords: 0,
-      wpm: 0,
-      parasitePercent: 0,
-      pausesPercent: 0,
-      badIntonationPercent: 0,
-      overallScore: 0,
-    };
-  }
-
-  const lastTimecodeIndex = timecodes.length - 1;
-  const durationSec = timecodes[lastTimecodeIndex].end - timecodes[0].start;
-
+export const countTypes = (timecodes: SpeechTimecode[]) => {
   let totalWords = 0;
   let parasiteCount = 0;
   let pausesCount = 0;
@@ -43,24 +26,78 @@ export const calculateSpeechMetrics = (
     }
   });
 
+  return {
+    totalWords,
+    parasiteCount,
+    pausesCount,
+    badIntonationCount,
+  };
+};
+
+export const calculateSpeechMetrics = (
+  timecodes: SpeechTimecode[]
+): SpeechMetrics => {
+  if (timecodes.length < 5) {
+    return {
+      durationSec: 0,
+      totalWords: 0,
+      wpm: 0,
+      parasite: {
+        count: 0,
+        percent: 0,
+      },
+      pauses: {
+        count: 0,
+        percent: 0,
+      },
+      badIntonation: {
+        count: 0,
+        percent: 0,
+      },
+      overallScore: 0,
+    };
+  }
+
+  const lastTimecodeIndex = timecodes.length - 1;
+  const durationSec = timecodes[lastTimecodeIndex].end - timecodes[0].start;
+
+  const { totalWords, parasiteCount, pausesCount, badIntonationCount } =
+    countTypes(timecodes);
+
   const wpm = totalWords / (durationSec / 60);
   const parasitePercent = totalWords / Math.max(parasiteCount, 1);
   const pausesPercent = totalWords / Math.max(pausesCount, 1);
   const badIntonationPercent = totalWords / Math.max(badIntonationCount, 1);
+
+  const parasite = {
+    count: parasiteCount,
+    percent: parasitePercent,
+  };
+
+  const pauses = {
+    count: pausesCount,
+    percent: pausesPercent,
+  };
+
+  const badIntonation = {
+    count: badIntonationCount,
+    percent: badIntonationPercent,
+  };
+
   const overallScore = calculateOverallScore({
     wpm,
-    parasitePercent,
-    pausesPercent,
-    badIntonationPercent,
+    parasite,
+    pauses,
+    badIntonation,
   });
 
   return {
     durationSec,
     totalWords,
     wpm,
-    parasitePercent,
-    pausesPercent,
-    badIntonationPercent,
+    parasite,
+    pauses,
+    badIntonation,
     overallScore,
   };
 };

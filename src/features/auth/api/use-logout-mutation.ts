@@ -3,7 +3,7 @@ import { useUserStore } from '@/entities/user';
 import { API_ENDPOINTS, apiClient } from '@/shared/api';
 
 export const useLogoutMutation = () => {
-  const setUser = useUserStore((state) => state.setUser);
+  const { setUser } = useUserStore('setUser');
 
   return useMutation({
     mutationFn: async () => {

@@ -4,7 +4,7 @@ import { API_ENDPOINTS, apiClient } from '@/shared/api';
 import type { RegisterSchema } from '../model';
 
 export const useRegisterMutation = () => {
-  const setUser = useUserStore((state) => state.setUser);
+  const { setUser } = useUserStore('setUser');
 
   return useMutation({
     mutationFn: async (data: RegisterSchema) => {

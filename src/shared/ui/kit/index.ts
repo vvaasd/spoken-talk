@@ -40,5 +40,20 @@ export {
   SelectScrollUpButton,
   SelectScrollDownButton,
 } from './select';
-export { WaveTimeline } from './wave-cn';
+export { WaveTimeline, type WaveTimelineRef } from './wave-cn';
 export { Slider } from './slider';
+export { Badge } from './badge';
+export {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogMedia,
+  AlertDialogOverlay,
+  AlertDialogPortal,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from './alert-dialog';

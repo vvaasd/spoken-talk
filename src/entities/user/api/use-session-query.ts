@@ -5,7 +5,7 @@ import { User } from '../types';
 import { USER_QUERY_KEYS } from './const';
 
 export const useSessionQuery = () => {
-  const setUser = useUserStore((state) => state.setUser);
+  const { setUser } = useUserStore('setUser');
 
   return useQuery({
     queryKey: [USER_QUERY_KEYS.session()],
@@ -22,6 +22,7 @@ export const useSessionQuery = () => {
         throw error;
       }
     },
+    staleTime: 10 * 60 * 1000, // 10 minutes
     retry: false,
     refetchOnWindowFocus: false,
   });

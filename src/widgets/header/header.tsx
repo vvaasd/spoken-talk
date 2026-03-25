@@ -1,6 +1,6 @@
-import { User, LogIn } from 'lucide-react';
+import { User } from 'lucide-react';
 import Link from 'next/link';
-import { AuthView } from '@/features/auth';
+import { AuthView, AuthLinks } from '@/features/auth';
 import { ROUTER_PATHS } from '@/shared/const';
 import { Logo, ThemeSwitcher } from '@/shared/ui';
 import { Button } from '@/shared/ui/kit';
@@ -17,22 +17,7 @@ export const Header = () => {
         <div className="flex items-center gap-4">
           <ThemeSwitcher />
 
-          <AuthView
-            fallback={
-              <div className="flex items-center gap-2">
-                <Button variant="ghost" asChild>
-                  <Link href={ROUTER_PATHS.HOME + ROUTER_PATHS.LOGIN}>
-                    Вход
-                  </Link>
-                </Button>
-                <Button asChild size="lg">
-                  <Link href={ROUTER_PATHS.HOME + ROUTER_PATHS.REGISTER}>
-                    <LogIn className="mr-2 h-4 w-4" />
-                    Регистрация
-                  </Link>
-                </Button>
-              </div>
-            }>
+          <AuthView fallback={<AuthLinks />}>
             <Button variant="ghost" size="icon-sm" asChild>
               <Link href={ROUTER_PATHS.PROFILE} aria-label="Профиль">
                 <User className="h-5 w-5" />
