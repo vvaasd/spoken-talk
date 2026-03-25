@@ -23,6 +23,7 @@
   },
   "registries": {
     "@better-upload": "https://better-upload.com/r/{name}.json",
-    "@waves-cn": "https://waves-cn.vercel.app/r/{name}.json"
+    "@waves-cn": "https://waves-cn.vercel.app/r/{name}.json",
+    "@diceui": "https://www.diceui.com/r/{name}.json"
   }
 }

@@ -64,10 +64,12 @@ export const calculateSpeechMetrics = (
   const { totalWords, parasiteCount, pausesCount, badIntonationCount } =
     countTypes(timecodes);
 
-  const wpm = totalWords / (durationSec / 60);
-  const parasitePercent = totalWords / Math.max(parasiteCount, 1);
-  const pausesPercent = totalWords / Math.max(pausesCount, 1);
-  const badIntonationPercent = totalWords / Math.max(badIntonationCount, 1);
+  const wpm = Math.round(totalWords / (durationSec / 60));
+  const parasitePercent = +(totalWords / Math.max(parasiteCount, 1)).toFixed(2);
+  const pausesPercent = +(totalWords / Math.max(pausesCount, 1)).toFixed(2);
+  const badIntonationPercent = +(
+    totalWords / Math.max(badIntonationCount, 1)
+  ).toFixed(2);
 
   const parasite = {
     count: parasiteCount,
