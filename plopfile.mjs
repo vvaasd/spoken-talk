@@ -41,6 +41,11 @@ export default async function plopConfig(
           path: componentFolderPath + 'index.ts',
           templateFile: `plop-templates/component/index.template.hbs`,
         },
+        {
+          type: 'add',
+          path: componentFolderPath + '{{kebabCase name}}.types.ts',
+          templateFile: 'plop-templates/component/types.template.hbs',
+        },
         // {
         //   type: 'add',
         //   path: componentFolderPath + '{{kebabCase name}}.module.css',

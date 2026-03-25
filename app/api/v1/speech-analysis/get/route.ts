@@ -34,7 +34,6 @@ export async function GET(request: NextRequest) {
     }
 
     return NextResponse.json<ApiResponse<GetSpeechAnalysisResponse>>({
-      message: 'Анализ успешно получен',
       data: analysisData,
     });
   } catch (error) {

@@ -14,4 +14,4 @@ export {
 
 export { useAuthState } from './hooks';
 
-export { AuthView, LoginForm, RegisterForm } from './ui';
+export { AuthView, LoginForm, RegisterForm, AuthLinks } from './ui';

@@ -8,7 +8,7 @@ import type { DefaultProps } from '@/shared/types';
 
 export const AuthRedirectProvider = ({ children }: DefaultProps) => {
   const { push } = useRouter();
-  const isAuth = useUserStore((state) => state.isAuth);
+  const { isAuth } = useUserStore('isAuth');
 
   useEffect(() => {
     if (isAuth) {

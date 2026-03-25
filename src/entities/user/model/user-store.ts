@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { useShallowPick } from '@/shared/lib/utils';
 import type { User } from '../types';
 
 export type UserState = {
@@ -7,8 +8,11 @@ export type UserState = {
   setUser: (user: User | null) => void;
 };
 
-export const useUserStore = create<UserState>((set) => ({
+export const baseUserStore = create<UserState>((set) => ({
   user: null,
   isAuth: false,
   setUser: (user) => set({ user: user, isAuth: Boolean(user) }),
 }));
+
+export const useUserStore = <K extends keyof UserState>(...keys: K[]) =>
+  baseUserStore(useShallowPick<UserState, K>(...keys));

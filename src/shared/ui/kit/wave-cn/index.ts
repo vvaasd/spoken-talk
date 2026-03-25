@@ -1,1 +1,1 @@
-export { WaveTimeline } from './wave-timeline';
+export { WaveTimeline, type WaveTimelineRef } from './wave-timeline';

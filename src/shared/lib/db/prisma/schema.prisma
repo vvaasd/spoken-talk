@@ -43,8 +43,11 @@ model SpeechAnalysis {
   durationSec          Int? // Длительность аудио в секундах
   totalWords           Int? // Общее количество слов
   wpm                  Float? // Темп речи (слов в минуту)
+  parasiteCount        Int? // Процент слов-паразитов
   parasitePercent      Float? // Процент слов-паразитов
+  pausesCount          Int? // Процент времени, ушедшего на длинные паузы
   pausesPercent        Float? // Процент времени, ушедшего на длинные паузы
+  badIntonationCount   Int? // Процент слов с плохой интонацией
   badIntonationPercent Float? // Процент слов с плохой интонацией
   overallScore         Int? // Общий балл сессии (0-100)
 

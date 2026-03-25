@@ -1,45 +1,54 @@
-import { SpeechTimecode } from '@/entities/speech-analysis';
+import { mapMetricsFromDb, SpeechTimecode } from '@/entities/speech-analysis';
 import { getAnalysisById } from '@/entities/speech-analysis/server';
 import type { GetSpeechAnalysisResponse } from '../types';
 
 export async function getSpeechAnalysis(
   analysisId: string
 ): Promise<GetSpeechAnalysisResponse | null> {
-  const analysis = await getAnalysisById(analysisId);
+  const dbAnalysis = await getAnalysisById(analysisId);
 
-  if (!analysis) {
+  if (!dbAnalysis) {
     return null;
   }
 
   const {
     id,
-    status: analysisStatus,
+    status,
+    timecodes,
     updatedAt,
     durationSec,
     totalWords,
-    wpm,
-    parasitePercent,
-    pausesPercent,
-    badIntonationPercent,
     overallScore,
-  } = analysis;
+    wpm,
+    badIntonationCount,
+    badIntonationPercent,
+    parasiteCount,
+    parasitePercent,
+    pausesCount,
+    pausesPercent,
+  } = dbAnalysis;
+
+  const metrics = mapMetricsFromDb({
+    durationSec,
+    totalWords,
+    overallScore,
+    wpm,
+    badIntonationCount,
+    badIntonationPercent,
+    parasiteCount,
+    parasitePercent,
+    pausesCount,
+    pausesPercent,
+  });
 
   return {
     analysisId: id,
-    analysisStatus,
+    analysisStatus: status,
     updatedAt: updatedAt.toISOString(),
-    ...(analysisStatus === 'SUCCESS'
+    ...(status === 'SUCCESS'
       ? {
-          timecodes: (analysis.timecodes as SpeechTimecode[]) ?? [],
-          metrics: {
-            durationSec: durationSec ?? 0,
-            totalWords: totalWords ?? 0,
-            wpm: wpm ?? 0,
-            parasitePercent: parasitePercent ?? 0,
-            pausesPercent: pausesPercent ?? 0,
-            badIntonationPercent: badIntonationPercent ?? 0,
-            overallScore: overallScore ?? 0,
-          },
+          timecodes: (timecodes as SpeechTimecode[]) ?? [],
+          metrics: metrics,
         }
       : {}),
   };

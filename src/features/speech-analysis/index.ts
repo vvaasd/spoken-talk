@@ -2,6 +2,7 @@ export {
   useNewSpeechAnalysisMutation,
   usePollingSpeechAnalysisQuery,
   SPEECH_ANALYSIS_QUERY_KEYS,
+  MAX_POLLING_ERRORS,
 } from './api';
 
 export type {
@@ -9,4 +10,17 @@ export type {
   NewSpeechAnalysisResponse,
   GetSpeechAnalysisRequest,
   GetSpeechAnalysisResponse,
+  AnalysisStage,
+  AnalysisStatus,
 } from './types';
+
+export { useSpeechAnalysisStore } from './model';
+
+export {
+  SpeechAnalysisTimeline,
+  SpeechAnalysisActions,
+  SpeechAnalysisStatus,
+  SpeechAnalysisErrorActions,
+} from './ui';
+
+export { useSpeechAnalysisFlow } from './hooks';

@@ -3,3 +3,7 @@ export { RHFError } from './rhf-error';
 export { RHFInput } from './rhf-input';
 export { Logo } from './logo';
 export { ThemeSwitcher } from './theme-switcher';
+export {
+  AlertDialogWrapper,
+  type AlertDialogWrapperProps,
+} from './alert-dialog-wrapper';

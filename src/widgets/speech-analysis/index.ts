@@ -1,1 +1,1 @@
-export { SpeechAnalysis } from './ui/speech-analysis';
+export { SpeechAnalysis } from './speech-analysis';

@@ -1,7 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  reactCompiler: true,
+
   output: 'standalone',
-  // Настройка для нового сборщика Turbopack
   turbopack: {
     rules: {
       '*.svg': {
