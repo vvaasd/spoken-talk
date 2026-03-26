@@ -3,8 +3,8 @@ import {
   GetSpeechAnalysisRequest,
   GetSpeechAnalysisResponse,
 } from '@/features/speech-analysis';
-import { getSpeechAnalysis } from '@/features/speech-analysis/server';
 import { getAuthSessionFromRequest } from '@/entities/auth';
+import { getSpeechAnalysis } from '@/entities/speech-analysis/server';
 import { ApiResponse } from '@/shared/types';
 
 export async function GET(request: NextRequest) {

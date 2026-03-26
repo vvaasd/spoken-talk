@@ -1,1 +1,5 @@
-export { getAnalysisById, createAnalysis, updateAnalysis } from './lib/db';
+export {
+  getSpeechAnalysis,
+  createSpeechAnalysis,
+  updateAnalysis,
+} from './lib/db';

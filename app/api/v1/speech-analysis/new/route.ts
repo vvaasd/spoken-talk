@@ -3,8 +3,9 @@ import {
   NewSpeechAnalysisRequest,
   NewSpeechAnalysisResponse,
 } from '@/features/speech-analysis';
-import { createSpeechAnalysis } from '@/features/speech-analysis/server';
+import { processAudioInBackground } from '@/features/speech-analysis/server';
 import { getAuthSessionFromRequest } from '@/entities/auth';
+import { createSpeechAnalysis } from '@/entities/speech-analysis/server';
 import { ApiResponse } from '@/shared/types';
 
 export async function POST(request: NextRequest) {
@@ -21,6 +22,8 @@ export async function POST(request: NextRequest) {
       payload.userId as string,
       fileKey
     );
+
+    processAudioInBackground(analysisId);
 
     return NextResponse.json<ApiResponse<NewSpeechAnalysisResponse>>({
       data: { analysisId },

@@ -1,11 +1,11 @@
-import { mapMetricsFromDb, SpeechTimecode } from '@/entities/speech-analysis';
-import { getAnalysisById } from '@/entities/speech-analysis/server';
-import type { GetSpeechAnalysisResponse } from '../types';
+import { prisma } from '@/shared/lib/db';
+import { speechMetricsSchema } from '../../model';
+import type { SpeechTimecode } from '../../types';
 
-export async function getSpeechAnalysis(
-  analysisId: string
-): Promise<GetSpeechAnalysisResponse | null> {
-  const dbAnalysis = await getAnalysisById(analysisId);
+export const getSpeechAnalysis = async (analysisId: string) => {
+  const dbAnalysis = await prisma.speechAnalysis.findUnique({
+    where: { id: analysisId },
+  });
 
   if (!dbAnalysis) {
     return null;
@@ -28,17 +28,17 @@ export async function getSpeechAnalysis(
     pausesPercent,
   } = dbAnalysis;
 
-  const metrics = mapMetricsFromDb({
+  const metrics = speechMetricsSchema.parse({
     durationSec,
     totalWords,
-    overallScore,
     wpm,
-    badIntonationCount,
-    badIntonationPercent,
     parasiteCount,
     parasitePercent,
     pausesCount,
     pausesPercent,
+    badIntonationCount,
+    badIntonationPercent,
+    overallScore,
   });
 
   return {
@@ -52,4 +52,4 @@ export async function getSpeechAnalysis(
         }
       : {}),
   };
-}
+};

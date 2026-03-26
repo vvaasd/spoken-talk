@@ -3,7 +3,6 @@ import {
   mapTimecodes,
   RawSpeechTimecode,
   MOCK_AI_RESPONSE,
-  mapMetricsForDb,
 } from '@/entities/speech-analysis';
 import { updateAnalysis } from '@/entities/speech-analysis/server';
 
@@ -14,11 +13,10 @@ export async function processAudioInBackground(analysisId: string) {
 
     const timecodes = mapTimecodes(aiResponse);
     const metrics = calculateSpeechMetrics(timecodes);
-    const dbMetrics = mapMetricsForDb(metrics);
 
     await updateAnalysis(analysisId, {
       status: 'SUCCESS',
-      ...dbMetrics,
+      ...metrics,
       timecodes,
     });
   } catch (error) {
