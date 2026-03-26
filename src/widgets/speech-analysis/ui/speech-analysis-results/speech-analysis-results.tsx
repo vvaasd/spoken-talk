@@ -129,29 +129,30 @@ export const SpeechAnalysisResults = ({
 
   return (
     <div className="animate-in fade-in slide-in-from-bottom-4 flex flex-col gap-4 duration-500">
-      {/* Block 1: Overall Summary */}
-      <h2 className="mt-4 text-2xl font-semibold tracking-tight">
-        Общая сводка
-      </h2>
-      <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-[auto_1fr]">
-        <SpeechScoreGauge score={overallScore} />
+      <section className="flex flex-col gap-4">
+        <h2 className="mt-4 text-2xl font-semibold tracking-tight">
+          Общая сводка
+        </h2>
+        <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-[auto_1fr]">
+          <SpeechScoreGauge score={overallScore} />
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            {kpiCards.map((card, idx) => (
+              <SpeechKpiCard key={idx} {...card} />
+            ))}
+          </div>
+        </div>
+      </section>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          {kpiCards.map((card, idx) => (
-            <SpeechKpiCard key={idx} {...card} />
+      <section className="flex flex-col gap-4">
+        <h2 className="mt-6 text-2xl font-semibold tracking-tight">
+          Детальный разбор
+        </h2>
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {problemCards.map((card, idx) => (
+            <SpeechProblemCard key={idx} {...card} />
           ))}
         </div>
-      </div>
-
-      {/* Block 2: Detailed problem analysis */}
-      <h2 className="mt-6 text-2xl font-semibold tracking-tight">
-        Детальный разбор
-      </h2>
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {problemCards.map((card, idx) => (
-          <SpeechProblemCard key={idx} {...card} />
-        ))}
-      </div>
+      </section>
     </div>
   );
 };

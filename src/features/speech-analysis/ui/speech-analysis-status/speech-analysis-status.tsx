@@ -41,10 +41,8 @@ export const SpeechAnalysisStatus = ({
   const currentIndex = IN_PROGRESS_STAGES.indexOf(status);
 
   return (
-    <div className="border-border/50 bg-card animate-in fade-in flex flex-col gap-3 rounded-lg border p-4 shadow-sm duration-300">
-      <p className="text-foreground mb-1 text-sm font-medium">
-        Выполнение анализа...
-      </p>
+    <div className="animate-in fade-in mt-2 flex flex-col gap-3 rounded-lg duration-300">
+      <p className="text-foreground mb-1 font-medium">Выполнение анализа...</p>
       <div className="flex flex-col gap-3">
         {IN_PROGRESS_STAGES.map((stage, index) => {
           const isCompleted = index < currentIndex;
