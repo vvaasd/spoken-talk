@@ -59,7 +59,6 @@ export const useSpeechAnalysisFlow = () => {
     if (queryAnalysisStatus === 'SUCCESS') {
       if (analysisStatus !== 'success') {
         setAnalysisStatus('success');
-        toast.success('Анализ завершен! Результаты доступны ниже');
       }
     } else if (queryAnalysisStatus === 'ERROR') {
       if (analysisStatus !== 'analyzing') {

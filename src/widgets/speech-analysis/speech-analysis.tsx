@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect } from 'react';
 import { toast } from 'sonner';
 import {
   SpeechAnalysisActions,
@@ -32,6 +33,12 @@ export const SpeechAnalysis = () => {
 
   const { withConfirm, handleConfirm, isDialogOpen, setIsDialogOpen } =
     useConfirmDialog();
+
+  useEffect(() => {
+    if (analysisStatus === 'success') {
+      toast.success('Анализ завершен! Результаты доступны ниже');
+    }
+  }, [analysisStatus]);
 
   const skipConfirm = !(isLoadingAnalysis || analysisStatus === 'success');
   const hasFile = !!file;

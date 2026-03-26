@@ -75,3 +75,12 @@ export {
   AvatarGroupCount,
   AvatarBadge,
 } from './avatar';
+export {
+  type ChartConfig,
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  ChartLegend,
+  ChartLegendContent,
+  ChartStyle,
+} from './chart';
