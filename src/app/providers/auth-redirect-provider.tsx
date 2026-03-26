@@ -12,7 +12,7 @@ export const AuthRedirectProvider = ({ children }: DefaultProps) => {
 
   useEffect(() => {
     if (isAuth) {
-      push(ROUTER_PATHS.HOME);
+      push(ROUTER_PATHS.HOME + ROUTER_PATHS.ANALYSIS);
     }
   }, [isAuth, push]);
 
