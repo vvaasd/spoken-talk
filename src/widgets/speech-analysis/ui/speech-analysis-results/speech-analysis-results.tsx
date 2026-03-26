@@ -10,10 +10,10 @@ import {
   SCORING_CONFIG,
   formatDuration,
   SpeechScoreGauge,
-  SpeechKpiCard,
   SpeechProblemCard,
 } from '@/entities/speech-analysis';
 import { cn } from '@/shared/lib/utils';
+import { KpiCard } from '@/shared/ui';
 import type { SpeechAnalysisResultsProps } from './speech-analysis-results.types';
 
 export const SpeechAnalysisResults = ({
@@ -140,7 +140,7 @@ export const SpeechAnalysisResults = ({
           <SpeechScoreGauge score={overallScore} />
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             {kpiCards.map((card, idx) => (
-              <SpeechKpiCard key={idx} {...card} />
+              <KpiCard key={idx} {...card} />
             ))}
           </div>
         </div>

@@ -7,7 +7,7 @@ export const getRecentAnalysisList = async (userId: string) => {
   const dbList = await prisma.speechAnalysis.findMany({
     where: { userId, status: 'SUCCESS' },
     orderBy: { createdAt: 'desc' },
-    take: PROFILE_STATS_CONFIG.MAX_HISTORY_SESSIONS,
+    take: PROFILE_STATS_CONFIG.MAX_HISTORY_ANALYSES,
     select: {
       id: true,
       totalWords: true,

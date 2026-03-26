@@ -1,33 +1,16 @@
-'use client';
+import { UserStats } from '@/widgets/user-stats';
+import { constructMetadata } from '@/shared/lib/seo';
 
-import Link from 'next/link';
-import { useLogoutMutation } from '@/features/auth';
-import { useUserStore } from '@/entities/user';
+export const metadata = constructMetadata({
+  title: 'Профиль',
+  description: 'Личный кабинет и статистика анализа речи',
+});
 
-export default function Profile() {
-  const { isAuth, user } = useUserStore();
-  const { mutate } = useLogoutMutation();
-
+export default function ProfilePage() {
   return (
-    <div>
-      <h1>PROFILE</h1>
-      <p>isAuth: {isAuth}</p>
-      <p>user: {JSON.stringify(user) || null}</p>
-      <p>
-        <Link href={'/'}>home</Link>
-      </p>
-      <p>
-        <Link href={'/register'}>register</Link>
-      </p>
-      <p>
-        <Link href={'/login'}>login</Link>
-      </p>
-      <button
-        onClick={() => {
-          mutate();
-        }}>
-        LOGOUT
-      </button>
-    </div>
+    <main className="container py-10">
+      <h1 className="mb-8 text-3xl font-bold tracking-tight">Мой профиль</h1>
+      <UserStats />
+    </main>
   );
 }

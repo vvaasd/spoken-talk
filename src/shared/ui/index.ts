@@ -8,3 +8,4 @@ export {
   AlertDialogWrapper,
   type AlertDialogWrapperProps,
 } from './alert-dialog-wrapper';
+export { KpiCard } from './kpi-card';

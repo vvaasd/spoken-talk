@@ -29,7 +29,6 @@ export {
   ConfirmResetSpeechAnalysis,
   TimecodesList,
   SpeechScoreGauge,
-  SpeechKpiCard,
   SpeechProblemCard,
 } from './ui';
 
