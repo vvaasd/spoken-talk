@@ -4,7 +4,9 @@ export type {
   SpeechTimecode,
   SpeechAnalysisStatus,
   SpeechMetrics,
-  DbSpeechMetrics,
+  SpeechSkillsChartItem,
+  SpeechCompositionChartItem,
+  SpeechAnalysisListItem,
 } from './types';
 
 export {
@@ -19,8 +21,6 @@ export {
   calculateOverallScore,
   mapTimecodes,
   countTypes,
-  mapMetricsForDb,
-  mapMetricsFromDb,
   formatDuration,
 } from './lib';
 
@@ -32,3 +32,5 @@ export {
   SpeechKpiCard,
   SpeechProblemCard,
 } from './ui';
+
+export { speechMetricsSchema, speechAnalysisListItemSchema } from './model';

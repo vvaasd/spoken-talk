@@ -22,7 +22,10 @@ export const API_ENDPOINTS = {
     LOGOUT: joinPaths(API_SEGMENTS.AUTH, 'logout'),
     REFRESH: joinPaths(API_SEGMENTS.AUTH, 'refresh'),
   },
-  USER: { ME: joinPaths(API_SEGMENTS.USER, 'me') },
+  USER: {
+    ME: joinPaths(API_SEGMENTS.USER, 'me'),
+    PROFILE: joinPaths(API_SEGMENTS.USER, 'profile'),
+  },
   SPEECH_ANALYSIS: {
     NEW: joinPaths(API_SEGMENTS.SPEECH_ANALYSIS, 'new'),
     GET: joinPaths(API_SEGMENTS.SPEECH_ANALYSIS, 'get'),

@@ -29,7 +29,7 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json<ApiResponse<User>>({ data: user });
   } catch (error) {
-    console.error('Auth me error:', error);
+    console.error('Me error:', error);
     return NextResponse.json<ApiResponse>(
       { error: 'Ошибка сервера' },
       { status: 500 }

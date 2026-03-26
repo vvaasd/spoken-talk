@@ -42,18 +42,12 @@ export const calculateSpeechMetrics = (
       durationSec: 0,
       totalWords: 0,
       wpm: 0,
-      parasite: {
-        count: 0,
-        percent: 0,
-      },
-      pauses: {
-        count: 0,
-        percent: 0,
-      },
-      badIntonation: {
-        count: 0,
-        percent: 0,
-      },
+      parasiteCount: 0,
+      parasitePercent: 0,
+      pausesCount: 0,
+      pausesPercent: 0,
+      badIntonationCount: 0,
+      badIntonationPercent: 0,
       overallScore: 0,
     };
   }
@@ -71,35 +65,23 @@ export const calculateSpeechMetrics = (
     totalWords / Math.max(badIntonationCount, 1)
   ).toFixed(2);
 
-  const parasite = {
-    count: parasiteCount,
-    percent: parasitePercent,
-  };
-
-  const pauses = {
-    count: pausesCount,
-    percent: pausesPercent,
-  };
-
-  const badIntonation = {
-    count: badIntonationCount,
-    percent: badIntonationPercent,
-  };
-
   const overallScore = calculateOverallScore({
     wpm,
-    parasite,
-    pauses,
-    badIntonation,
+    parasitePercent,
+    pausesPercent,
+    badIntonationPercent,
   });
 
   return {
     durationSec,
     totalWords,
     wpm,
-    parasite,
-    pauses,
-    badIntonation,
+    parasiteCount,
+    parasitePercent,
+    pausesCount,
+    pausesPercent,
+    badIntonationCount,
+    badIntonationPercent,
     overallScore,
   };
 };

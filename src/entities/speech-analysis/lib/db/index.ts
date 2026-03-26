@@ -1,3 +1,3 @@
-export { getAnalysisById } from './get-analysis-by-id';
-export { createAnalysis } from './create-analysis';
+export { createSpeechAnalysis } from './create-speech-analysis';
 export { updateAnalysis } from './update-analysis';
+export { getSpeechAnalysis } from './get-speech-analysis';

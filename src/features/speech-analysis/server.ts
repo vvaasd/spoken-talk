@@ -1,5 +1,1 @@
-export {
-  processAudioInBackground,
-  createSpeechAnalysis,
-  getSpeechAnalysis,
-} from './lib';
+export { processAudioInBackground } from './lib';

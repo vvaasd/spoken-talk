@@ -21,11 +21,14 @@ export const SpeechAnalysisResults = ({
 }: SpeechAnalysisResultsProps) => {
   if (!metrics) return null;
   const {
-    badIntonation,
     durationSec,
     overallScore,
-    parasite,
-    pauses,
+    badIntonationCount,
+    parasiteCount,
+    pausesCount,
+    badIntonationPercent,
+    parasitePercent,
+    pausesPercent,
     totalWords,
     wpm,
   } = metrics;
@@ -106,22 +109,22 @@ export const SpeechAnalysisResults = ({
   const problemCards = [
     {
       title: 'Слова-паразиты',
-      count: parasite.count,
-      percent: parasite.percent,
+      count: parasiteCount,
+      percent: parasitePercent,
       allowedPercent: 0,
       pluralWords: ['слово', 'слова', 'слов'] as [string, string, string],
     },
     {
       title: 'Паузы',
-      count: pauses.count,
-      percent: pauses.percent,
+      count: pausesCount,
+      percent: pausesPercent,
       allowedPercent: SCORING_CONFIG.pauses.allowedPercent,
       pluralWords: ['раз', 'раза', 'раз'] as [string, string, string],
     },
     {
       title: 'Неподходящая интонация',
-      count: badIntonation.count,
-      percent: badIntonation.percent,
+      count: badIntonationCount,
+      percent: badIntonationPercent,
       allowedPercent: SCORING_CONFIG.intonation.allowedPercent,
       pluralWords: ['блок', 'блока', 'блоков'] as [string, string, string],
     },

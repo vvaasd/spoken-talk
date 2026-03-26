@@ -3,12 +3,12 @@ import type { SpeechMetrics } from '../types';
 
 export const calculateOverallScore = ({
   wpm,
-  parasite,
-  pauses,
-  badIntonation,
+  parasitePercent,
+  pausesPercent,
+  badIntonationPercent,
 }: Pick<
   SpeechMetrics,
-  'wpm' | 'parasite' | 'pauses' | 'badIntonation'
+  'wpm' | 'parasitePercent' | 'pausesPercent' | 'badIntonationPercent'
 >): number => {
   const config = SCORING_CONFIG;
   let score = config.baseScore;
@@ -21,19 +21,19 @@ export const calculateOverallScore = ({
   }
 
   // 2. Штраф за слова-паразиты (начисляется всегда, идеала тут нет)
-  score -= parasite.percent * config.parasites.penaltyPerPercent;
+  score -= parasitePercent * config.parasites.penaltyPerPercent;
 
   // 3. Штраф за зависания (паузы, выходящие за рамки дозволенного)
-  if (pauses.percent > config.pauses.allowedPercent) {
+  if (pausesPercent > config.pauses.allowedPercent) {
     score -=
-      (pauses.percent - config.pauses.allowedPercent) *
+      (pausesPercent - config.pauses.allowedPercent) *
       config.pauses.penaltyPerPercent;
   }
 
   // 4. Штраф за интонацию (сверх допустимой погрешности)
-  if (badIntonation.percent > config.intonation.allowedPercent) {
+  if (badIntonationPercent > config.intonation.allowedPercent) {
     score -=
-      (badIntonation.percent - config.intonation.allowedPercent) *
+      (badIntonationPercent - config.intonation.allowedPercent) *
       config.intonation.penaltyPerPercent;
   }
 
