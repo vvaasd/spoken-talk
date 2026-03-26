@@ -35,17 +35,17 @@ export const calculateChartsData = (
   // 1. Skills (Radar chart 0-100)
   const clarity = Math.max(
     0,
-    100 - avgParasite * SCORING_CONFIG.parasites.penaltyPerPercent * 2
+    100 - avgParasite * SCORING_CONFIG.parasites.penaltyPerPercent * 3
   );
 
   const confidence = Math.max(
     0,
-    100 - avgBadIntonation * SCORING_CONFIG.intonation.penaltyPerPercent * 2
+    100 - avgBadIntonation * SCORING_CONFIG.intonation.penaltyPerPercent * 3
   );
 
   const fluency = Math.max(
     0,
-    100 - avgPauses * SCORING_CONFIG.pauses.penaltyPerPercent * 2
+    100 - avgPauses * SCORING_CONFIG.pauses.penaltyPerPercent * 3
   );
 
   // Rhythm: subtract penalty if wpm outside ideal boundaries
@@ -90,7 +90,7 @@ export const calculateChartsData = (
       fill: 'var(--color-pauses, #eab308)', // yellow-500
     },
     {
-      label: 'Плохая интонация',
+      label: 'Неподходящая интонация',
       value: Math.round(avgBadIntonation),
       fill: 'var(--color-badInt, #f59e0b)', // amber-500
     },

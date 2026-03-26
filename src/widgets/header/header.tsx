@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { AuthView, AuthLinks } from '@/features/auth';
 import { ROUTER_PATHS } from '@/shared/const';
 import { Logo, ThemeSwitcher } from '@/shared/ui';
-import { Button } from '@/shared/ui/kit';
+import { Button, Skeleton } from '@/shared/ui/kit';
 import { HeaderNav } from './ui';
 
 export const Header = () => {
@@ -17,7 +17,9 @@ export const Header = () => {
         <div className="flex items-center gap-4">
           <ThemeSwitcher />
 
-          <AuthView fallback={<AuthLinks />}>
+          <AuthView
+            skeleton={<Skeleton className="h-9 w-51" />}
+            fallback={<AuthLinks />}>
             <Button variant="ghost" size="icon-sm" asChild>
               <Link href={ROUTER_PATHS.PROFILE} aria-label="Профиль">
                 <User className="h-5 w-5" />

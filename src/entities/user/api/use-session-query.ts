@@ -24,5 +24,6 @@ export const useSessionQuery = () => {
     },
     staleTime: USER_STALE_TIME.ME,
     refetchOnWindowFocus: false,
+    retry: false,
   });
 };

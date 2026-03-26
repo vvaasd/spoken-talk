@@ -49,7 +49,12 @@ export async function POST(request: NextRequest) {
 
     const response = NextResponse.json<ApiResponse<User>>({
       message: 'Login successful',
-      data: { id: user.id, email: user.email, nickname: user.nickname },
+      data: {
+        id: user.id,
+        email: user.email,
+        nickname: user.nickname,
+        createdAt: user.createdAt,
+      },
     });
 
     setAuthCookies(
