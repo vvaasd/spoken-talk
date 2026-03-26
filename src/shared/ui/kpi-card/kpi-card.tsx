@@ -1,7 +1,8 @@
-import { Card, CardContent, CardHeader, CardTitle } from '@/shared/ui/kit';
-import type { SpeechKpiCardProps } from './speech-kpi-card.types';
+import { cn } from '../../lib/utils';
+import { Card, CardContent, CardHeader, CardTitle } from '../kit';
+import type { KpiCardProps } from './kpi-card.types';
 
-export const SpeechKpiCard = ({
+export const KpiCard = ({
   title,
   icon: Icon,
   value,
@@ -10,9 +11,15 @@ export const SpeechKpiCard = ({
   footer,
   visualElement,
   sideMarker,
-}: SpeechKpiCardProps) => {
+  className,
+  valueClassName,
+}: KpiCardProps) => {
   return (
-    <Card className="border-border/50 group hover:border-primary/20 relative flex min-h-[220px] flex-col justify-between overflow-hidden shadow-sm transition-colors">
+    <Card
+      className={cn(
+        'border-border/50 group hover:border-primary/20 relative flex min-h-[140px] flex-col justify-between overflow-hidden shadow-sm transition-all hover:shadow-md',
+        className
+      )}>
       {sideMarker}
       <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
         <CardTitle className="text-muted-foreground text-sm font-medium">
@@ -23,12 +30,20 @@ export const SpeechKpiCard = ({
         )}
       </CardHeader>
       <CardContent className="flex flex-1 flex-col">
-        <div className="flex flex-1 items-center justify-center py-4">
-          {visualElement}
-        </div>
+        {visualElement && (
+          <div className="flex flex-1 items-center justify-center py-4">
+            {visualElement}
+          </div>
+        )}
         <div className="mt-auto">
           <div className="flex items-baseline gap-2">
-            <div className="text-3xl font-semibold tracking-tight">{value}</div>
+            <div
+              className={cn(
+                'text-3xl font-semibold tracking-tight',
+                valueClassName
+              )}>
+              {value}
+            </div>
             {valueLabel && (
               <span className="text-muted-foreground text-sm font-medium">
                 {valueLabel}

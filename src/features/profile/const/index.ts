@@ -1,4 +1,1 @@
-export const PROFILE_STATS_CONFIG = {
-  MAX_HISTORY_SESSIONS: 30,
-  CURRENT_LEVEL_SESSIONS_COUNT: 10,
-} as const;
+export { PROFILE_STATS_CONFIG } from './profile-stats-config';

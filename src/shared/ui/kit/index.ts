@@ -1,4 +1,4 @@
-export { Button, buttonVariants } from './button';
+export { Button, buttonVariants, type ButtonProps } from './button';
 export {
   Card,
   CardHeader,
@@ -67,3 +67,11 @@ export {
   GaugeTrack,
   GaugeValueText,
 } from './gauge';
+export {
+  Avatar,
+  AvatarImage,
+  AvatarFallback,
+  AvatarGroup,
+  AvatarGroupCount,
+  AvatarBadge,
+} from './avatar';

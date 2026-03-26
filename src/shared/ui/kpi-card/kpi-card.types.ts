@@ -1,6 +1,4 @@
-import React from 'react';
-
-export type SpeechKpiCardProps = {
+export type KpiCardProps = {
   title: string;
   icon?: React.ElementType;
   value: React.ReactNode;
@@ -9,4 +7,6 @@ export type SpeechKpiCardProps = {
   footer?: React.ReactNode;
   visualElement?: React.ReactNode;
   sideMarker?: React.ReactNode;
+  valueClassName?: string;
+  className?: string;
 };

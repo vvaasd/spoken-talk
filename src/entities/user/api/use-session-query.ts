@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { apiClient, API_ENDPOINTS } from '@/shared/api';
 import { useUserStore } from '../model';
 import { User } from '../types';
-import { USER_QUERY_KEYS } from './const';
+import { USER_QUERY_KEYS, USER_STALE_TIME } from './const';
 
 export const useSessionQuery = () => {
   const { setUser } = useUserStore('setUser');
@@ -22,8 +22,7 @@ export const useSessionQuery = () => {
         throw error;
       }
     },
-    staleTime: 10 * 60 * 1000, // 10 minutes
-    retry: false,
+    staleTime: USER_STALE_TIME.ME,
     refetchOnWindowFocus: false,
   });
 };
