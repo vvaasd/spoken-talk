@@ -28,8 +28,8 @@ export default function RootLayout({ children }: DefaultProps) {
   return (
     <html lang="ru" suppressHydrationWarning>
       <body className={cn(inter.variable, 'flex min-h-screen flex-col')}>
-        <JsonLd data={globalJsonLd} />
         <GlobalProvider>
+          <JsonLd data={globalJsonLd} />
           <Header />
           {children}
           <Footer />

@@ -16,7 +16,7 @@ export const EmptyData = ({ ...props }: EmptyDataProps) => {
           <Database />
         </EmptyMedia>
         <EmptyTitle>Нет данных</EmptyTitle>
-        <EmptyDescription>История разборов пуста</EmptyDescription>
+        <EmptyDescription>История записей пуста</EmptyDescription>
       </EmptyHeader>
     </Empty>
   );

@@ -57,7 +57,7 @@ export default async function ExercisePage({ params }: ExercisePageProps) {
 
       <h1 className="mb-6 text-3xl font-bold">{exercise.meta.title}</h1>
 
-      <article className="prose prose-slate prose-headings:font-bold prose-a:text-blue-600 max-w-none">
+      <article className="prose prose-slate dark:prose-invert prose-headings:font-bold prose-a:text-blue-600 max-w-none">
         <MDXRemote source={exercise.content} components={mdxComponents} />
       </article>
 
