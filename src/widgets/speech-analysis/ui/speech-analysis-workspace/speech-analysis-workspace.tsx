@@ -2,11 +2,11 @@
 
 import { AuthLinks, AuthView } from '@/features/auth';
 import {
-  useSpeechAnalysisStore,
+  useSpeechAnalysisFlow,
   SpeechAnalysisStatus,
   SpeechAnalysisTimeline,
-  useSpeechAnalysisFlow,
 } from '@/features/speech-analysis';
+import { useSpeechAnalysisStore } from '@/entities/speech-analysis';
 import { Button } from '@/shared/ui/kit';
 import { SpeechAnalysisWorkspaceProps } from './speech-analysis-workspace.types';
 

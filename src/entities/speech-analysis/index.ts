@@ -7,6 +7,8 @@ export type {
   SpeechSkillsChartItem,
   SpeechCompositionChartItem,
   SpeechAnalysisListItem,
+  AnalysisStage,
+  AnalysisStatus,
 } from './types';
 
 export {
@@ -32,4 +34,8 @@ export {
   SpeechProblemCard,
 } from './ui';
 
-export { speechMetricsSchema, speechAnalysisListItemSchema } from './model';
+export {
+  speechMetricsSchema,
+  speechAnalysisListItemSchema,
+  useSpeechAnalysisStore,
+} from './model';

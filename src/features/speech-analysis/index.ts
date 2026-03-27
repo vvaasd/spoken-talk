@@ -10,11 +10,7 @@ export type {
   NewSpeechAnalysisResponse,
   GetSpeechAnalysisRequest,
   GetSpeechAnalysisResponse,
-  AnalysisStage,
-  AnalysisStatus,
 } from './types';
-
-export { useSpeechAnalysisStore } from './model';
 
 export {
   SpeechAnalysisTimeline,
