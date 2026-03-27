@@ -8,6 +8,7 @@ import {
   PolarRadiusAxis,
 } from 'recharts';
 import type { SpeechSkillsChartItem } from '@/entities/speech-analysis';
+import { EmptyData } from '@/shared/ui/empty-data';
 import {
   type ChartConfig,
   ChartContainer,
@@ -27,6 +28,10 @@ const chartConfig: ChartConfig = {
 };
 
 export const SkillsRadarChart = ({ skills }: SkillsRadarChartProps) => {
+  if (skills.length === 0) {
+    return <EmptyData />;
+  }
+
   return (
     <ChartContainer
       config={chartConfig}

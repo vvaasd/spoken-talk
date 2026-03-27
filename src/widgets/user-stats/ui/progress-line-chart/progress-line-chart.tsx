@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid } from 'recharts';
 import type { SpeechAnalysisListItem } from '@/entities/speech-analysis';
 import { SCORING_CONFIG } from '@/entities/speech-analysis';
+import { EmptyData } from '@/shared/ui/empty-data';
 import {
   type ChartConfig,
   ChartContainer,
@@ -59,6 +60,10 @@ export const ProgressLineChart = ({ history }: ProgressLineChartProps) => {
     date: formatDate(item.createdAt),
     [activeMetric]: item[activeMetric],
   }));
+
+  if (chartData.length === 0) {
+    return <EmptyData />;
+  }
 
   return (
     <div>

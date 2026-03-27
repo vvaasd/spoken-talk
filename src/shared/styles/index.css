@@ -3,3 +3,4 @@
 @import 'shadcn/tailwind.css';
 @import './theme.css';
 @import './global.css';
+@plugin '@tailwindcss/typography';

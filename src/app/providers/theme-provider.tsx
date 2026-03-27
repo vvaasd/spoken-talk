@@ -1,7 +1,7 @@
 'use client';
 
 import { ThemeProvider as NextThemesProvider } from 'next-themes';
-import { DefaultProps } from '@/shared/types';
+import type { DefaultProps } from '@/shared/types';
 
 export function ThemeProvider({ children }: DefaultProps) {
   return (
