@@ -1,21 +1,18 @@
 'use client';
 
-import { useQueryClient } from '@tanstack/react-query';
-import { useEffect } from 'react';
 import { toast } from 'sonner';
 import {
   SpeechAnalysisActions,
   SpeechAnalysisErrorActions,
   useSpeechAnalysisFlow,
-  useSpeechAnalysisStore,
   SpeechAnalysisSuccessActions,
 } from '@/features/speech-analysis';
 import {
   ACCEPTED_AUDIO_FORMATS,
   ConfirmResetSpeechAnalysis,
   MAX_AUDIO_SIZE_MB,
+  useSpeechAnalysisStore,
 } from '@/entities/speech-analysis';
-import { USER_QUERY_KEYS } from '@/entities/user';
 import { useConfirmDialog } from '@/shared/hooks';
 import { cn } from '@/shared/lib/utils';
 import { UploadDropzone } from '@/shared/ui/kit';
@@ -33,17 +30,8 @@ export const SpeechAnalysis = () => {
   const { resetApi, s3Control, analysisData, isLoadingAnalysis } =
     useSpeechAnalysisFlow();
 
-  const queryClient = useQueryClient();
-
   const { withConfirm, handleConfirm, isDialogOpen, setIsDialogOpen } =
     useConfirmDialog();
-
-  useEffect(() => {
-    if (analysisStatus === 'success') {
-      toast.success('Анализ завершен! Результаты доступны ниже');
-      queryClient.invalidateQueries({ queryKey: USER_QUERY_KEYS.profile() });
-    }
-  }, [analysisStatus]);
 
   const skipConfirm = !(isLoadingAnalysis || analysisStatus === 'success');
   const hasFile = !!file;

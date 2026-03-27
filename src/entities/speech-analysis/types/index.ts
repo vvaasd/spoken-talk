@@ -7,3 +7,4 @@ export type {
   SpeechSkillsChartItem,
 } from './speech-charts';
 export type { SpeechMetrics } from './speech-metrics';
+export type { AnalysisStage, AnalysisStatus } from './analysis';

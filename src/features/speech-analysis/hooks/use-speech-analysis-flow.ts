@@ -2,6 +2,11 @@ import { FileUploadInfo, useUploadFile } from '@better-upload/client';
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
 import { toast } from 'sonner';
+import {
+  type AnalysisStage,
+  useSpeechAnalysisStore,
+} from '@/entities/speech-analysis';
+import { USER_QUERY_KEYS } from '@/entities/user';
 import { API_ENDPOINTS, API_URL, S3_API_ROUTES } from '@/shared/api';
 import { joinPaths } from '@/shared/lib/utils';
 import {
@@ -11,8 +16,6 @@ import {
   usePollingSpeechAnalysisQuery,
 } from '../api';
 import { SPEECH_ANALYSIS_ERRORS } from '../const';
-import { useSpeechAnalysisStore } from '../model';
-import { AnalysisStage } from '../types';
 
 export const useSpeechAnalysisFlow = () => {
   const {
@@ -90,6 +93,8 @@ export const useSpeechAnalysisFlow = () => {
       const { analysisId } = await newAnalysisMutation.mutateAsync({
         fileKey,
       });
+
+      queryClient.invalidateQueries({ queryKey: USER_QUERY_KEYS.profile() });
 
       // start polling (it calls queryFn of usePollingSpeechAnalysisQuery)
       setAnalysisId(analysisId);

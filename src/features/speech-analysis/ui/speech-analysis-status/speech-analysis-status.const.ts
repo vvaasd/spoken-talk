@@ -1,4 +1,4 @@
-import type { AnalysisStatus } from '../../types';
+import type { AnalysisStatus } from '@/entities/speech-analysis';
 
 export const IN_PROGRESS_STAGES: AnalysisStatus[] = [
   'send-file',

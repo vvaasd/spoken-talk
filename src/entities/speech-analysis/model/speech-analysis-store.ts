@@ -3,7 +3,7 @@ import { useShallowPick } from '@/shared/lib/utils';
 import type { SpeechAnalysisState } from './types';
 
 export const baseSpeechAnalysisStore = create<SpeechAnalysisState>(
-  (set, get, store) => ({
+  (set, _, store) => ({
     file: null,
     fileUrl: null,
     analysisStatus: 'idle',
