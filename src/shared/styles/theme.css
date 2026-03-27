@@ -110,3 +110,38 @@
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.552 0.016 285.938);
 }
+
+/* theme animation slide up */
+:root {
+  --transition-speed: 0.5s;
+  --click-x: 50%;
+  --click-y: 50%;
+  --click-r: 100vmax;
+}
+
+.theme-circle::view-transition-old(root) {
+  z-index: 1;
+  animation: none;
+}
+
+.theme-circle::view-transition-new(root) {
+  z-index: 2;
+  animation: circle-reveal var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes circle-reveal {
+  from {
+    clip-path: circle(0px at var(--click-x) var(--click-y));
+  }
+  to {
+    clip-path: circle(var(--click-r) at var(--click-x) var(--click-y));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-circle::view-transition-group(*),
+  .theme-circle::view-transition-old(*),
+  .theme-circle::view-transition-new(*) {
+    animation: none !important;
+  }
+}
