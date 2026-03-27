@@ -1,4 +1,4 @@
-import type { AnalysisStage } from '../types';
+import type { AnalysisStage } from '@/entities/speech-analysis';
 
 export const SPEECH_ANALYSIS_ERRORS: Record<AnalysisStage, string> = {
   'send-file': 'Ошибка отправки файла. Попробуйте позже',
