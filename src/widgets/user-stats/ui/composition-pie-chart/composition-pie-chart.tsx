@@ -2,6 +2,7 @@
 
 import { Pie, PieChart, Cell } from 'recharts';
 import type { SpeechCompositionChartItem } from '@/entities/speech-analysis';
+import { EmptyData } from '@/shared/ui/empty-data';
 import {
   type ChartConfig,
   ChartContainer,
@@ -44,6 +45,9 @@ export const CompositionPieChart = ({
     configKey: CONFIG_KEYS[idx] ?? 'clear',
   }));
 
+  if (dataWithKeys.length === 0) {
+    return <EmptyData />;
+  }
   return (
     <ChartContainer
       config={chartConfig}

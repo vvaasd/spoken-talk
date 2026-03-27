@@ -9,3 +9,4 @@ export {
   type AlertDialogWrapperProps,
 } from './alert-dialog-wrapper';
 export { KpiCard } from './kpi-card';
+export { ImageFigure } from './image-figure';

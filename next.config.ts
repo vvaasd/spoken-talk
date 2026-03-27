@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactCompiler: true,
-
+  transpilePackages: ['next-mdx-remote'],
   output: 'standalone',
   turbopack: {
     rules: {

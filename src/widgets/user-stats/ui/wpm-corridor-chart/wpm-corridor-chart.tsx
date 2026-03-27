@@ -10,6 +10,7 @@ import {
 } from 'recharts';
 import type { SpeechAnalysisListItem } from '@/entities/speech-analysis';
 import { SCORING_CONFIG } from '@/entities/speech-analysis';
+import { EmptyData } from '@/shared/ui/empty-data';
 import {
   type ChartConfig,
   ChartContainer,
@@ -47,6 +48,10 @@ export const WpmCorridorChart = ({ history }: WpmCorridorChartProps) => {
     0,
     Math.min(...wpmValues, SCORING_CONFIG.wpm.idealMin) - 20
   );
+
+  if (chartData.length === 0) {
+    return <EmptyData />;
+  }
 
   return (
     <ChartContainer config={chartConfig} className="aspect-16/7 w-full">

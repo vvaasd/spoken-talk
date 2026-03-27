@@ -46,7 +46,7 @@ export async function GET(request: NextRequest) {
 
     const recentAvgOverallScore = Math.round(
       recentHistory.reduce((acc, item) => acc + item.overallScore, 0) /
-        recentHistory.length
+        (recentHistory.length || 1)
     );
 
     return NextResponse.json<ApiResponse<GetUserStatsResponse>>({

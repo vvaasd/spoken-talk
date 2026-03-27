@@ -16,3 +16,7 @@
 @utility container {
   @apply mx-auto max-w-7xl min-w-7xl px-8;
 }
+
+@utility container-sm {
+  @apply mx-auto max-w-4xl min-w-4xl px-8;
+}
