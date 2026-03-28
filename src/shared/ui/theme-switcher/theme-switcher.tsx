@@ -6,10 +6,7 @@ import React from 'react';
 import { Button } from '../kit';
 import type { ThemeSwitcherProps } from './theme-switcher.types';
 
-export const ThemeSwitcher = ({
-  speed = 0.5,
-  blur = 0,
-}: ThemeSwitcherProps) => {
+export const ThemeSwitcher = ({ speed = 0.5 }: ThemeSwitcherProps) => {
   const { setTheme } = useTheme();
 
   const onToggle = () =>
