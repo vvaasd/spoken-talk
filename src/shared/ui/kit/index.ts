@@ -92,3 +92,18 @@ export {
   EmptyContent,
   EmptyMedia,
 } from './empty';
+export { default as HoverArrowButton } from './hover-arrow-button';
+export {
+  GravityStarsBackground,
+  type GravityStarsProps,
+} from './gravity-stars';
+export { LiveWaveform, type LiveWaveformProps } from './live-waveform';
+export {
+  type CarouselApi,
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselPrevious,
+  CarouselNext,
+  useCarousel,
+} from './carousel';

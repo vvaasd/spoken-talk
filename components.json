@@ -24,6 +24,8 @@
   "registries": {
     "@better-upload": "https://better-upload.com/r/{name}.json",
     "@waves-cn": "https://waves-cn.vercel.app/r/{name}.json",
-    "@diceui": "https://www.diceui.com/r/{name}.json"
+    "@diceui": "https://www.diceui.com/r/{name}.json",
+    "@animate-ui": "https://animate-ui.com/r/{name}.json",
+    "@aceternity": "https://ui.aceternity.com/registry/{name}.json"
   }
 }
