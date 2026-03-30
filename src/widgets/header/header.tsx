@@ -21,7 +21,9 @@ export const Header = () => {
             skeleton={<Skeleton className="h-9 w-51" />}
             fallback={<AuthLinks />}>
             <Button variant="ghost" size="icon-sm" asChild>
-              <Link href={ROUTER_PATHS.PROFILE} aria-label="Профиль">
+              <Link
+                href={ROUTER_PATHS.HOME + ROUTER_PATHS.PROFILE}
+                aria-label="Профиль">
                 <User className="h-5 w-5" />
               </Link>
             </Button>

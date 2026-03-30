@@ -95,6 +95,54 @@ type Slide = {
 
 const slides: Slide[] = [
   {
+    title: 'Стабильность темпа',
+    subtitle: 'Твой темп стал комфортным для слушателей.',
+    chart: (
+      <ChartContainer config={wpmConfig} className="aspect-video w-full">
+        <LineChart
+          data={wpmData}
+          margin={{ top: 8, right: 12, bottom: 0, left: -12 }}>
+          <CartesianGrid strokeDasharray="3 3" vertical={false} />
+          <ReferenceArea
+            y1={120}
+            y2={140}
+            fill="oklch(0.80 0.15 145 / 0.15)"
+            stroke="oklch(0.65 0.2 145 / 0.3)"
+            strokeDasharray="4 4"
+            label={{
+              value: 'Идеальный коридор (120–140)',
+              position: 'insideTopRight',
+              fontSize: 11,
+              fill: 'oklch(0.55 0.15 145)',
+            }}
+          />
+          <XAxis
+            dataKey="week"
+            tickLine={false}
+            axisLine={false}
+            tickMargin={8}
+            fontSize={12}
+          />
+          <YAxis
+            domain={[100, 180]}
+            tickLine={false}
+            axisLine={false}
+            tickMargin={8}
+            fontSize={12}
+          />
+          <ChartTooltip content={<ChartTooltipContent />} />
+          <Line
+            type="monotone"
+            dataKey="wpm"
+            stroke="var(--color-wpm)"
+            strokeWidth={2.5}
+            dot={{ r: 4, fill: 'var(--color-wpm)' }}
+          />
+        </LineChart>
+      </ChartContainer>
+    ),
+  },
+  {
     title: 'Динамика чистоты речи',
     subtitle: 'Меньше «эээ» и «как бы» с каждой тренировкой.',
     chart: (
@@ -143,54 +191,6 @@ const slides: Slide[] = [
             dot={{ r: 4, fill: 'var(--color-parasitePercent)' }}
           />
         </AreaChart>
-      </ChartContainer>
-    ),
-  },
-  {
-    title: 'Стабильность темпа',
-    subtitle: 'Твой темп стал комфортным для слушателей.',
-    chart: (
-      <ChartContainer config={wpmConfig} className="aspect-video w-full">
-        <LineChart
-          data={wpmData}
-          margin={{ top: 8, right: 12, bottom: 0, left: -12 }}>
-          <CartesianGrid strokeDasharray="3 3" vertical={false} />
-          <ReferenceArea
-            y1={120}
-            y2={140}
-            fill="oklch(0.80 0.15 145 / 0.15)"
-            stroke="oklch(0.65 0.2 145 / 0.3)"
-            strokeDasharray="4 4"
-            label={{
-              value: 'Идеальный коридор (120–140)',
-              position: 'insideTopRight',
-              fontSize: 11,
-              fill: 'oklch(0.55 0.15 145)',
-            }}
-          />
-          <XAxis
-            dataKey="week"
-            tickLine={false}
-            axisLine={false}
-            tickMargin={8}
-            fontSize={12}
-          />
-          <YAxis
-            domain={[100, 180]}
-            tickLine={false}
-            axisLine={false}
-            tickMargin={8}
-            fontSize={12}
-          />
-          <ChartTooltip content={<ChartTooltipContent />} />
-          <Line
-            type="monotone"
-            dataKey="wpm"
-            stroke="var(--color-wpm)"
-            strokeWidth={2.5}
-            dot={{ r: 4, fill: 'var(--color-wpm)' }}
-          />
-        </LineChart>
       </ChartContainer>
     ),
   },
