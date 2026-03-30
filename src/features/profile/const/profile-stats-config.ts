@@ -1,0 +1,5 @@
+export const PROFILE_STATS_CONFIG = {
+  MAX_HISTORY_ANALYSES: 30,
+
+  RECENT_HISTORY_ANALYSES: 10,
+} as const;

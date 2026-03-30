@@ -1,0 +1,1 @@
+export { processAudioInBackground } from './lib';

@@ -4,7 +4,7 @@ import {
   verifyRefreshToken,
   setAccessTokenCookie,
   clearAuthCookies,
-} from '@/shared/lib/auth';
+} from '@/entities/auth';
 import type { ApiResponse } from '@/shared/types';
 
 export async function POST(request: NextRequest) {
@@ -44,7 +44,7 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     console.error('Refresh token error:', error);
     return NextResponse.json<ApiResponse>(
-      { error: 'Internal server error' },
+      { error: 'Ошибка сервера' },
       { status: 500 }
     );
   }

@@ -43,9 +43,14 @@ export default async function plopConfig(
         },
         {
           type: 'add',
-          path: componentFolderPath + '{{kebabCase name}}.module.css',
-          templateFile: 'plop-templates/component/css.template.hbs',
+          path: componentFolderPath + '{{kebabCase name}}.types.ts',
+          templateFile: 'plop-templates/component/types.template.hbs',
         },
+        // {
+        //   type: 'add',
+        //   path: componentFolderPath + '{{kebabCase name}}.module.css',
+        //   templateFile: 'plop-templates/component/css.template.hbs',
+        // },
       ];
     },
   });
