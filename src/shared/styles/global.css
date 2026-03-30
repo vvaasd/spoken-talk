@@ -1,0 +1,22 @@
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    @apply cursor-pointer;
+  }
+}
+
+@utility container {
+  @apply mx-auto max-w-7xl min-w-7xl px-8;
+}
+
+@utility container-sm {
+  @apply mx-auto max-w-4xl min-w-4xl px-8;
+}

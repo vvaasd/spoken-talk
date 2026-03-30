@@ -63,6 +63,7 @@ const eslintConfig = defineConfig([
   },
 
   globalIgnores([
+    'src/shared/ui/kit/**/*.*',
     'node_modules/**',
     'plop-templates/**',
     '.next/**',

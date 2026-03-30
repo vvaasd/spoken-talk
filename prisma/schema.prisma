@@ -1,0 +1,56 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id             String           @id @default(cuid())
+  email          String           @unique
+  nickname       String?
+  password       String
+  createdAt      DateTime         @default(now())
+  tokens         Token[]
+  speechAnalyses SpeechAnalysis[]
+}
+
+model Token {
+  id           String   @id @default(cuid())
+  refreshToken String   @unique
+  userId       String
+  expiresAt    DateTime
+  createdAt    DateTime @default(now())
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+enum AnalysisStatus {
+  PENDING
+  SUCCESS
+  ERROR
+}
+
+model SpeechAnalysis {
+  id       String         @id @default(cuid())
+  userId   String
+  user     User           @relation(fields: [userId], references: [id])
+  status   AnalysisStatus @default(PENDING)
+  audioUrl String
+
+  // Агрегированная аналитика
+  timecodes            Json?
+  durationSec          Int? // Длительность аудио в секундах
+  totalWords           Int? // Общее количество слов
+  wpm                  Float? // Темп речи (слов в минуту)
+  parasiteCount        Int? // Процент слов-паразитов
+  parasitePercent      Float? // Процент слов-паразитов
+  pausesCount          Int? // Процент времени, ушедшего на длинные паузы
+  pausesPercent        Float? // Процент времени, ушедшего на длинные паузы
+  badIntonationCount   Int? // Процент слов с плохой интонацией
+  badIntonationPercent Float? // Процент слов с плохой интонацией
+  overallScore         Int? // Общий балл сессии (0-100)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

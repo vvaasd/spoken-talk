@@ -1,8 +1,10 @@
 services:
-  db:
+  spokentalk_db:
     image: postgres:15-alpine
-    container_name: postgres_db
+    container_name: spokentalk_db
     restart: always
+    env_file:
+      - .env.production
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
@@ -10,14 +12,17 @@ services:
     ports:
       - '5432:5432'
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - datapg:/var/lib/postgresql/data
     healthcheck:
       test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}']
       interval: 5s
       timeout: 5s
       retries: 5
+    networks:
+      - spokentalk_net
 
-  app:
+  spokentalk_app:
+    image: ${REGISTRY}/${COMPOSE_PROJECT_NAME}:${TAG}
     build:
       context: .
       args:
@@ -25,14 +30,27 @@ services:
     container_name: spoken-talk
     restart: unless-stopped
     depends_on:
-      db:
+      spokentalk_db:
         condition: service_healthy
     ports:
-      - '${HOST_PORT}:3000'
+      - '${HOST_PORT}:8080'
+    env_file: .env.production
+    command: sh -c "echo '=== ENV INSIDE CONTAINER ===' && env | grep DATABASE && echo '=============================' && npx --yes prisma@7.5.0 migrate deploy && node server.js"
     environment:
       DATABASE_URL: ${DATABASE_URL}
       JWT_SECRET: ${JWT_SECRET}
       NEXT_PUBLIC_DOMAIN_NAME: ${NEXT_PUBLIC_DOMAIN_NAME}
+      B2_REGION: ${B2_REGION}
+      B2_KEY_ID: ${B2_KEY_ID}
+      B2_APPLICATION_KEY: ${B2_APPLICATION_KEY}
+      B2_BUCKET_NAME: ${B2_BUCKET_NAME}
+      B2_ENDPOINT: ${B2_ENDPOINT}
+    networks:
+      - spokentalk_net
 
 volumes:
-  pgdata:
+  datapg:
+
+networks:
+  spokentalk_net:
+    external: true

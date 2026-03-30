@@ -1,8 +1,9 @@
 import { z } from 'zod';
+import { passwordSchema } from './const';
 
 export const registerSchema = z.object({
   email: z.string().email('Неверный формат электронной почты'),
-  password: z.string().min(8, 'Минимум 8 символов'),
+  password: passwordSchema,
   nickname: z.string().optional(),
   policy: z.literal(true, {
     errorMap: () => ({ message: 'Необходимо согласие' }),

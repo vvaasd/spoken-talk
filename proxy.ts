@@ -1,10 +1,10 @@
 import { NextResponse, type NextRequest } from 'next/server';
-import { PRIVATE_ROUTER_PATHS, ROUTER_PATHS } from '@/shared/const';
 import {
   getTokenFromRequest,
   verifyToken,
   refreshAuthSession,
-} from '@/shared/lib/auth';
+} from '@/entities/auth';
+import { PRIVATE_ROUTER_PATHS, ROUTER_PATHS } from '@/shared/const';
 
 const protectedPaths = PRIVATE_ROUTER_PATHS.map(
   (path) => ROUTER_PATHS.HOME + path

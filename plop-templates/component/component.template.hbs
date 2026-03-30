@@ -1,5 +1,4 @@
 // import styles from './{{kebabCase name}}.module.css';
-
-type {{pascalCase name}}Props = React.HTMLAttributes<HTMLDivElement>;
+import type { {{pascalCase name}}Props } from './{{kebabCase name}}.types';
 
 export const {{pascalCase name}} = ({...props}:{{pascalCase name}}Props) => { return <div {...props}>{{pascalCase name}}</div>; };
