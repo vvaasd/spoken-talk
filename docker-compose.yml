@@ -22,7 +22,7 @@ services:
       - spokentalk_net
 
   spokentalk_app:
-    image: vvaas/spoken-talk:latest
+    image: ${REGISTRY}/${COMPOSE_PROJECT_NAME}:${TAG}
     build:
       context: .
       args:
