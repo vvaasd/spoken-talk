@@ -24,8 +24,7 @@ export async function proxy(request: NextRequest) {
   const loginUrl = new URL(ROUTER_PATHS.HOME + ROUTER_PATHS.LOGIN, request.url);
 
   const token = getTokenFromRequest(request);
-  let payload = token ? await verifyToken(token) : null;
-  let newCookies: string[] = [];
+  const payload = token ? await verifyToken(token) : null;
 
   if (!payload) {
     const refreshResult = await refreshAuthSession(request);
@@ -37,21 +36,25 @@ export async function proxy(request: NextRequest) {
       return redirect;
     }
 
-    payload = refreshResult.payload;
-    newCookies = refreshResult.cookiesToSet;
-  }
+    const response = NextResponse.redirect(request.url);
 
-  request.headers.set('x-user-id', (payload.userId as string) || '');
+    refreshResult.cookiesToSet.forEach((cookie) =>
+      response.headers.append('Set-Cookie', cookie)
+    );
+
+    return response;
+  }
 
   const response = NextResponse.next({
     request: { headers: request.headers },
   });
 
-  newCookies.forEach((cookie) => response.headers.append('Set-Cookie', cookie));
-
+  response.headers.set('x-user-id', (payload.userId as string) || '');
   return response;
 }
 
 export const config = {
-  matcher: ['/((?!api|_next/static|_next/image|favicon.ico).*)'],
+  matcher: [
+    '/((?!api|_next/static|_next/image|datasets|content|favicon.ico).*)',
+  ],
 };

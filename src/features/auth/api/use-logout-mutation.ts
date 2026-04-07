@@ -11,7 +11,7 @@ export const useLogoutMutation = () => {
   const { setUser } = useUserStore('setUser');
   const { resetStore: resetAnalysisStore } =
     useSpeechAnalysisStore('resetStore');
-  const { push } = useRouter();
+  const { push, refresh } = useRouter();
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -21,6 +21,7 @@ export const useLogoutMutation = () => {
       });
     },
     onSuccess: () => {
+      refresh();
       push(ROUTER_PATHS.HOME + ROUTER_PATHS.LOGIN);
       setUser(null);
       resetAnalysisStore();

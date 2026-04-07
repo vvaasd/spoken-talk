@@ -9,7 +9,7 @@ import type { LoginSchema } from '../model';
 
 export const useLoginMutation = () => {
   const { setUser } = useUserStore('setUser');
-  const { push } = useRouter();
+  const { push, refresh } = useRouter();
 
   return useMutation({
     mutationFn: async (data: LoginSchema) => {
@@ -21,6 +21,7 @@ export const useLoginMutation = () => {
       return user;
     },
     onSuccess: (user) => {
+      refresh();
       push(ROUTER_PATHS.HOME + ROUTER_PATHS.ANALYSIS);
       setUser(user);
     },

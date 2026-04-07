@@ -8,10 +8,9 @@ export async function refreshAuthSession(request: NextRequest) {
   if (!refreshToken) return null;
 
   try {
-    const refreshUrl = new URL(
-      joinPaths(API_ROOT_PATH, API_ENDPOINTS.AUTH.REFRESH),
-      request.url
-    ).toString();
+    const refreshPath =
+      '/' + joinPaths(API_ROOT_PATH, API_ENDPOINTS.AUTH.REFRESH);
+    const refreshUrl = new URL(refreshPath, request.url).toString();
 
     const refreshRes = await fetch(refreshUrl, {
       method: 'POST',
