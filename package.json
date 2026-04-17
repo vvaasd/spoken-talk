@@ -16,8 +16,8 @@
     "commit": "cz",
     "prepare": "husky",
     "db:studio": "prisma studio",
-    "db:up": "docker compose up db -d",
-    "db:down": "docker compose down db",
+    "db:up": "docker compose up spokentalk_db -d",
+    "db:down": "docker compose down spokentalk_db",
     "db:push": "prisma db push",
     "db:generate": "prisma generate",
     "db:reset": "prisma db push --force-reset"

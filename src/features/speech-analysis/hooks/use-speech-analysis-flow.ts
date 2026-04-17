@@ -64,9 +64,7 @@ export const useSpeechAnalysisFlow = () => {
         setAnalysisStatus('success');
       }
     } else if (queryAnalysisStatus === 'ERROR') {
-      if (analysisStatus !== 'analyzing') {
-        setErrorStage('analyzing');
-      }
+      setErrorStage('analyzing');
     } else if (queryAnalysisStatus === 'PENDING') {
       if (analysisStatus !== 'analyzing') {
         setAnalysisStatus('analyzing');

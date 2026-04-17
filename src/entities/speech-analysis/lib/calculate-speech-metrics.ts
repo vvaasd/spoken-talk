@@ -1,5 +1,6 @@
 import { SpeechMetrics, SpeechTimecode } from '../types';
 import { calculateOverallScore } from './calculate-overall-score';
+import { calculatePercent } from './calculate-percent';
 
 export const countTypes = (timecodes: SpeechTimecode[]) => {
   let totalWords = 0;
@@ -59,11 +60,9 @@ export const calculateSpeechMetrics = (
     countTypes(timecodes);
 
   const wpm = Math.round(totalWords / (durationSec / 60));
-  const parasitePercent = +(totalWords / Math.max(parasiteCount, 1)).toFixed(2);
-  const pausesPercent = +(totalWords / Math.max(pausesCount, 1)).toFixed(2);
-  const badIntonationPercent = +(
-    totalWords / Math.max(badIntonationCount, 1)
-  ).toFixed(2);
+  const parasitePercent = calculatePercent(parasiteCount, totalWords);
+  const pausesPercent = calculatePercent(pausesCount, totalWords);
+  const badIntonationPercent = calculatePercent(badIntonationCount, totalWords);
 
   const overallScore = calculateOverallScore({
     wpm,

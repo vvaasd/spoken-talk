@@ -23,7 +23,7 @@ export async function POST(request: NextRequest) {
       fileKey
     );
 
-    processAudioInBackground(analysisId);
+    processAudioInBackground(analysisId, fileKey);
 
     return NextResponse.json<ApiResponse<NewSpeechAnalysisResponse>>({
       data: { analysisId },

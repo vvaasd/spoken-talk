@@ -8,5 +8,6 @@ declare namespace NodeJS {
     B2_APPLICATION_KEY: string;
     B2_BUCKET_NAME: string;
     B2_ENDPOINT: string;
+    ML_URL: string;
   }
 }

@@ -18,11 +18,12 @@ export const baseSpeechAnalysisStore = create<SpeechAnalysisState>(
     setAnalysisId: (analysisId) => set({ analysisId }),
 
     setAnalysisStatus: (analysisStatus) => set({ analysisStatus }),
-    setErrorStage: (stage) =>
-      set({
+    setErrorStage: (stage) => {
+      return set({
         analysisStatus: 'error',
         errorStage: stage,
-      }),
+      });
+    },
 
     resetAnalysis: () =>
       set({
