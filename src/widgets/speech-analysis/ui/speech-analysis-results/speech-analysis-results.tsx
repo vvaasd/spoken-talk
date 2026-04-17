@@ -129,6 +129,7 @@ export const SpeechAnalysisResults = ({
       pluralWords: ['блок', 'блока', 'блоков'] as [string, string, string],
     },
   ];
+  console.log(badIntonationPercent);
 
   return (
     <div className="animate-in fade-in slide-in-from-bottom-4 flex flex-col gap-4 duration-500">

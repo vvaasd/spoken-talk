@@ -17,7 +17,7 @@ export const SpeechAnalysisTimeline = ({
   const savedVolume = storageService.get<number>(
     'spoken-talk-player-default-volume'
   );
-
+  console.log(timecodes);
   return (
     <WaveTimeline
       ref={timelineRef}

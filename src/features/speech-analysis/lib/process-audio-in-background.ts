@@ -2,17 +2,46 @@ import {
   calculateSpeechMetrics,
   mapTimecodes,
   RawSpeechTimecode,
-  MOCK_AI_RESPONSE,
 } from '@/entities/speech-analysis';
 import { updateAnalysis } from '@/entities/speech-analysis/server';
 
-export async function processAudioInBackground(analysisId: string) {
-  try {
-    await new Promise((resolve) => setTimeout(resolve, 10000));
-    const aiResponse: RawSpeechTimecode[] = MOCK_AI_RESPONSE;
+const ML_REQUEST_TIMEOUT_MS = 60 * 60 * 1000; // 60 минут
 
-    const timecodes = mapTimecodes(aiResponse);
+export async function processAudioInBackground(
+  analysisId: string,
+  fileKey: string
+) {
+  try {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(
+      () => controller.abort(),
+      ML_REQUEST_TIMEOUT_MS
+    );
+
+    const aiResponse = await fetch(process.env.ML_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ fileKey }),
+      signal: controller.signal,
+    });
+
+    clearTimeout(timeoutId);
+
+    if (!aiResponse.ok) {
+      throw new Error('Ошибка ML сервиса');
+    }
+
+    const result = (await aiResponse.json()) as {
+      items: RawSpeechTimecode[];
+    };
+    console.log(result.items);
+
+    const timecodes = mapTimecodes(result.items);
+
     const metrics = calculateSpeechMetrics(timecodes);
+    console.log(metrics);
 
     await updateAnalysis(analysisId, {
       status: 'SUCCESS',
