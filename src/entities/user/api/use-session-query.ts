@@ -8,7 +8,7 @@ export const useSessionQuery = () => {
   const { setUser } = useUserStore('setUser');
 
   return useQuery({
-    queryKey: [USER_QUERY_KEYS.session()],
+    queryKey: USER_QUERY_KEYS.session(),
     queryFn: async () => {
       try {
         const user = await apiClient<User>(API_ENDPOINTS.USER.ME, {
