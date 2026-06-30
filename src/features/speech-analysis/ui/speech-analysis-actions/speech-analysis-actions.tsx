@@ -1,7 +1,8 @@
-import { Mic, RotateCcw } from 'lucide-react';
+import { RotateCcw } from 'lucide-react';
 import { ACCEPTED_AUDIO_FORMATS } from '@/entities/speech-analysis';
 import { Button, UploadButton } from '@/shared/ui/kit';
 import type { SpeechAnalysisActionsProps } from './speech-analysis-actions.types';
+import { VoiceRecorderButton } from './voice-recorder-button';
 
 export const SpeechAnalysisActions = ({
   onUpload,
@@ -11,15 +12,7 @@ export const SpeechAnalysisActions = ({
 }: SpeechAnalysisActionsProps) => {
   return (
     <div className="flex flex-wrap items-center gap-4">
-      <Button
-        type="button"
-        disabled
-        size="lg"
-        className="shrink-0 gap-2 shadow-sm transition-all hover:-translate-y-0.5"
-        variant="default">
-        <Mic className="size-5" />
-        <span className="font-semibold">Записать речь сейчас</span>
-      </Button>
+      <VoiceRecorderButton onRecordingComplete={onUpload} />
 
       <UploadButton
         control={uploadControl}
