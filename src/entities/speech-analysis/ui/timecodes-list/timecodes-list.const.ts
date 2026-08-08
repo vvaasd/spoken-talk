@@ -8,4 +8,4 @@ export const SKELETON_WIDTHS = [
   'w-18',
 ];
 
-export const TIMECODE_TIME_OFFSET = 0.1; // 0.1 seconds
+export const TIMECODE_TIME_OFFSET = 0; // no offset
